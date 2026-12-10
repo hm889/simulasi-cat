@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bank Soal SKD dan SKB Dosen</title>
+<meta name="claude:search" content="Bank soal latihan dengan kunci jawaban dan pembahasan untuk seleksi pengadaan khusus PNS dosen, dikelompokkan per subtes SKD (TWK, TIU, TKP) dan SKB (etika dan tridharma, bahasa Inggris, penalaran, dimensi psikologi). Pengguna memilih jawaban dan langsung melihat benar atau salah beserta pembahasan, atau menampilkan semua kunci sekaligus. Bergaya buku latihan ujian dengan pita biru tua.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: buku latihan yang jujur dan jelas. IDEA: lembar soal dengan kunci di bawah lipatan. PICTURE: kartu soal yang langsung bisa dijawab + skor per subtes.
+   COLOUR: oxford blue, panel putih, magenta untuk salah dan penekanan, hijau untuk benar. TYPE: Red Hat Display + Red Hat Text. LAYOUT: tab subtes, satu kolom kartu soal. */
+:root{color-scheme:light dark;--bg:light-dark(#eef1f7,#070f26);--panel:light-dark(#fff,#0f1a3a);--ink:light-dark(#0e1530,#e8ecf8);--mute:light-dark(#5a6482,#9aa6c8);--line:light-dark(#d7dcea,#24315a);--band:#0b1f4b;--acc:#e0115f;--ok:light-dark(#0b7a4b,#4fd19a);--okbg:light-dark(#e3f6ec,#0f3a2a);--nobg:light-dark(#fde6ee,#4a1027);--sel:light-dark(#e6ecfb,#1b2b5c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.15;text-wrap:balance;margin:0}
+a{color:inherit}.wrap{max-width:900px;margin:0 auto;padding:0 max(4vw,16px)}
+button{font:inherit;cursor:pointer;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:0 14px}
+button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--band);color:#fff;padding:22px 0 30px}
+.nav{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+.nav a{color:#fff;text-decoration:none;border:1px solid #ffffff40;border-radius:999px;padding:6px 14px;font-size:14px;font-weight:500;min-height:36px;display:flex;align-items:center}
+.nav a[aria-current=page]{background:#fff;color:var(--band)}
+.top h1{font-size:clamp(28px,4vw,42px)}
+.top p{color:#c4cde6;margin:10px 0 0;max-width:64ch}
+.who{display:inline-flex;align-items:center;gap:8px;margin-top:14px;background:#ffffff14;border-radius:10px;padding:8px 14px;font-size:14px}
+.who b{color:#fff}
+</style>
+<header class="top"><div class="wrap">
+  <nav class="nav" aria-label="Halaman"><a href="https://hm889.github.io/simulasi-cat/">Simulasi CAT</a><a href="https://hm889.github.io/simulasi-cat/materi.html">Materi</a><a href="https://hm889.github.io/simulasi-cat/banksoal.html" aria-current="page">Bank Soal</a></nav>
+  <h1>Bank soal SKD dan SKB beserta pembahasan</h1>
+  <p>Pilih jawaban untuk langsung melihat benar atau salah dan pembahasannya. Atau tampilkan semua kunci untuk belajar cepat. Soal latihan buatan sendiri, bukan soal resmi BKN atau Kemendiktisaintek.</p>
+  <div class="who">Disusun oleh <b>Hafiz Muhardi</b> · Universitas Tanjungpura</div>
+</div></header>
+
+<style>
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs .row{display:flex;gap:6px;overflow-x:auto;padding-block:10px;scrollbar-width:thin}
+.tabs a{flex:none;text-decoration:none;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:500;white-space:nowrap;min-height:40px;display:flex;align-items:center;gap:6px}
+.tabs a[aria-current=true]{background:var(--band);color:#fff;border-color:var(--band)}
+.tabs a i{font-style:normal;font-size:11px;font-weight:700;color:var(--mute)}.tabs a[aria-current=true] i{color:#c4cde6}
+.bar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding-bottom:10px}
+.bar .sc{font-size:14px;color:var(--mute);margin-right:auto}
+.bar .sc b{color:var(--ink);font-size:16px}
+.bar button{min-height:40px;font-size:14px}
+@media(max-width:900px){.tabs{position:static}}
+</style>
+<nav class="tabs" aria-label="Subtes"><div class="wrap"><div class="row" id="tabs"></div>
+<div class="bar"><span class="sc" id="score"></span><button id="keys">Tampilkan semua kunci</button><button id="reset">Ulangi subtes ini</button></div></div></nav>
+
+<style>
+main{padding:22px 0 60px}
+.sh{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:baseline;margin-bottom:6px}
+.sh h2{font-size:clamp(24px,3.2vw,34px)}
+.pill{background:var(--band);color:#fff;border-radius:999px;padding:3px 12px;font-size:13px;font-weight:700}
+:root[data-theme=dark] .pill{background:#2a3f7a}
+.lead{color:var(--mute);margin:4px 0 14px}
+.q{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:12px 0}
+.q .n{font:700 13px "Red Hat Text",system-ui,sans-serif;color:var(--mute)}
+.q .t{margin:6px 0 10px;white-space:pre-line;font-size:17px}
+.o{display:flex;gap:10px;width:100%;text-align:left;align-items:flex-start;padding:10px 12px;margin:6px 0;height:auto;line-height:1.45}
+.o .k{flex:none;width:26px;height:26px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-weight:700;font-size:13px}
+.o .s{margin-left:auto;flex:none;font-size:12px;font-weight:700;color:var(--mute);white-space:nowrap;padding-left:8px}
+.q.shown .o{cursor:default}
+.o.right{background:var(--okbg);border-color:var(--ok)}.o.right .k{background:var(--ok);color:#fff;border-color:var(--ok)}
+.o.wrong{background:var(--nobg);border-color:var(--acc)}.o.wrong .k{background:var(--acc);color:#fff;border-color:var(--acc)}
+.o.pick{outline:2px solid var(--band);outline-offset:1px}
+.ex{display:none;margin-top:10px;background:var(--sel);border-radius:10px;padding:10px 12px;font-size:15px}
+.q.shown .ex{display:block}
+.ex b{color:var(--ok)}
+.verdict{font-weight:700;margin-right:6px}
+</style>
+<main><div class="wrap" id="body"></div></main>
+
+<style>
+footer{border-top:1px solid var(--line);padding:24px 0 40px;font-size:14px;color:var(--mute)}
+</style>
+<footer><div class="wrap">Bank soal disusun oleh Hafiz Muhardi (Universitas Tanjungpura) untuk latihan seleksi pengadaan khusus PNS dosen. Soal adalah latihan buatan sendiri berdasarkan materi yang disebut dalam pengumuman, bukan soal resmi. Kisi-kisi dan informasi resmi: osdm.kemdiktisaintek.go.id/pengadaan.</div></footer>
+
+<script>
+{
+const K=(t,e,ok,...w)=>({t,e,o:[[ok,5],...w.map(x=>[x,0])]});
+const G=(t,e,...o)=>({t,e,o,g:1});
+const S=[
+{id:'twk',g:'SKD',n:'TWK',t:'Tes Wawasan Kebangsaan',q:[
+K('Sidang pertama BPUPKI yang membahas dasar negara berlangsung pada …','Sidang I BPUPKI berlangsung 29 Mei–1 Juni 1945. Sidang II pada 10–17 Juli 1945 membahas rancangan UUD.','29 Mei – 1 Juni 1945','10 – 17 Juli 1945','22 Juni 1945','7 Agustus 1945','18 Agustus 1945'),
+K('Tokoh yang pertama kali memperkenalkan nama "Pancasila" dalam sidang BPUPKI adalah …','Soekarno menyampaikan pidatonya pada 1 Juni 1945 dan memperkenalkan nama Pancasila. Tanggal itu diperingati sebagai Hari Lahir Pancasila.','Ir. Soekarno','Mohammad Yamin','Soepomo','Mohammad Hatta','Radjiman Wedyodiningrat'),
+K('Perubahan rumusan sila pertama dari Piagam Jakarta menjadi "Ketuhanan Yang Maha Esa" disahkan dalam …','PPKI mengesahkan UUD 1945 beserta Pembukaannya pada 18 Agustus 1945, termasuk perubahan sila pertama demi persatuan.','Sidang PPKI 18 Agustus 1945','Sidang I BPUPKI 1 Juni 1945','Rapat Panitia Sembilan 22 Juni 1945','Sidang II BPUPKI 17 Juli 1945','Sidang MPR 1999'),
+K('Tujuan negara "mencerdaskan kehidupan bangsa" tercantum dalam Pembukaan UUD 1945 alinea …','Alinea keempat memuat tujuan negara, bentuk negara, dan dasar negara Pancasila.','Keempat','Pertama','Kedua','Ketiga','Batang tubuh Pasal 31'),
+K('UUD 1945 telah mengalami perubahan (amandemen) sebanyak …','Empat kali: 1999, 2000, 2001, dan 2002. Pembukaan tidak diubah.','Empat kali','Tiga kali','Dua kali','Lima kali','Satu kali'),
+K('Menurut Pasal 7 UUD 1945, Presiden dan Wakil Presiden memegang jabatan selama …','Lima tahun, dan sesudahnya dapat dipilih kembali dalam jabatan yang sama hanya untuk satu kali masa jabatan.','Lima tahun dan dapat dipilih kembali untuk satu kali masa jabatan','Lima tahun dan dapat dipilih kembali tanpa batas','Empat tahun dan dapat dipilih kembali satu kali','Enam tahun tanpa dapat dipilih kembali','Lima tahun dan dapat dipilih kembali dua kali'),
+K('Lembaga yang berwenang memutus perselisihan tentang hasil pemilihan umum adalah …','Mahkamah Konstitusi (Pasal 24C ayat 1).','Mahkamah Konstitusi','Mahkamah Agung','Komisi Pemilihan Umum','Badan Pengawas Pemilu','Komisi Yudisial'),
+K('Lembaga negara yang bertugas memeriksa pengelolaan dan tanggung jawab keuangan negara adalah …','Badan Pemeriksa Keuangan (Pasal 23E).','Badan Pemeriksa Keuangan','Badan Pengawasan Keuangan dan Pembangunan','Kementerian Keuangan','Dewan Perwakilan Rakyat','Komisi Pemberantasan Korupsi'),
+K('Ketentuan anggaran pendidikan sekurang-kurangnya 20% dari APBN dan APBD diatur dalam …','Pasal 31 ayat (4) UUD 1945.','Pasal 31 ayat (4)','Pasal 31 ayat (1)','Pasal 32 ayat (1)','Pasal 33 ayat (4)','Pasal 34 ayat (2)'),
+K('Menurut Pasal 37 ayat (5) UUD 1945, hal yang tidak dapat dilakukan perubahan adalah …','Bentuk Negara Kesatuan Republik Indonesia.','Bentuk Negara Kesatuan Republik Indonesia','Sistem pemerintahan presidensial','Jumlah lembaga negara','Masa jabatan presiden','Kewenangan MPR'),
+K('Deklarasi Djuanda 13 Desember 1957 berkaitan dengan …','Deklarasi Djuanda menyatakan laut di antara dan di sekitar pulau-pulau Indonesia sebagai satu kesatuan wilayah, dasar Wawasan Nusantara.','Laut di antara pulau-pulau Indonesia sebagai satu kesatuan wilayah','Pembentukan provinsi baru','Penetapan bahasa Indonesia sebagai bahasa negara','Penyerahan kedaulatan dari Belanda','Pembentukan ASEAN'),
+K('Hari Kebangkitan Nasional diperingati setiap 20 Mei untuk mengenang …','Berdirinya Budi Utomo pada 20 Mei 1908, organisasi pergerakan modern pertama.','Berdirinya Budi Utomo tahun 1908','Kongres Pemuda II tahun 1928','Berdirinya Indische Partij tahun 1912','Proklamasi Kemerdekaan tahun 1945','Lahirnya Sarekat Islam'),
+K('Pegawai negeri yang menerima gratifikasi dan tidak dapat menolaknya wajib melaporkannya kepada KPK paling lambat …','30 hari kerja sejak gratifikasi diterima (UU Tipikor Pasal 12C).','30 hari kerja','7 hari kalender','14 hari kerja','60 hari kerja','Saat diperiksa auditor'),
+K('Berikut adalah nilai dasar bela negara, kecuali …','Lima nilai dasar bela negara: cinta tanah air, sadar berbangsa dan bernegara, setia pada Pancasila, rela berkorban, dan kemampuan awal bela negara. Mengutamakan kepentingan golongan justru bertentangan.','Mengutamakan kepentingan golongan','Cinta tanah air','Sadar berbangsa dan bernegara','Setia kepada Pancasila','Rela berkorban untuk bangsa dan negara'),
+K('Lambang sila keempat Pancasila pada perisai Garuda adalah …','Kepala banteng. Bintang (sila 1), rantai (2), pohon beringin (3), padi dan kapas (5).','Kepala banteng','Pohon beringin','Rantai','Padi dan kapas','Bintang')
+]},
+{id:'tiu',g:'SKD',n:'TIU',t:'Tes Intelegensia Umum',q:[
+K('Lanjutkan deret: 1, 4, 9, 16, 25, 36, …','Deret bilangan kuadrat: 1², 2², …, 6², berikutnya 7² = 49.','49','42','48','47','64'),
+K('Lanjutkan deret: 2, 3, 5, 8, 12, 17, …','Selisihnya 1, 2, 3, 4, 5, berikutnya +6 → 23.','23','22','24','25','21'),
+K('Lanjutkan deret: 5, 10, 8, 16, 14, 28, …','Polanya ×2 lalu −2 bergantian: 28 − 2 = 26.','26','56','30','24','32'),
+K('Lanjutkan deret: 1, 3, 2, 6, 3, 9, 4, …','Dua deret selang-seling: 1, 2, 3, 4 dan 3, 6, 9, berikutnya 12.','12','5','10','8','16'),
+K('Hasil dari 37,5% × 640 adalah …','37,5% = 3/8. 640 × 3/8 = 240.','240','225','256','220','250'),
+K('Hasil dari 53² − 47² adalah …','Selisih kuadrat: (53 + 47)(53 − 47) = 100 × 6 = 600.','600','36','400','560','640'),
+K('Dua mobil berangkat bersamaan dari dua kota yang berjarak 250 km dan saling mendekat. Kecepatan masing-masing 60 km/jam dan 40 km/jam. Keduanya berpapasan setelah …','t = jarak / (v₁ + v₂) = 250 / 100 = 2,5 jam.','2,5 jam','2 jam','3 jam','4 jam','6,25 jam'),
+K('Delapan pekerja dapat menyelesaikan proyek dalam 15 hari. Jika pekerjanya 12 orang, proyek selesai dalam …','Perbandingan berbalik nilai: 8 × 15 = 120 orang-hari. 120 / 12 = 10 hari.','10 hari','12 hari','22,5 hari','9 hari','11 hari'),
+K('Rata-rata nilai 30 mahasiswa kelas A adalah 70 dan 20 mahasiswa kelas B adalah 80. Rata-rata gabungannya …','(30 × 70 + 20 × 80) / 50 = (2100 + 1600) / 50 = 74.','74','75','76','72','73'),
+K('Harga sebuah buku dinaikkan 25%, lalu dijual dengan diskon 20%. Dibanding harga awal, harga akhirnya …','1,25 × 0,8 = 1,00. Harga akhir sama dengan harga awal.','Sama dengan harga awal','Naik 5%','Turun 5%','Naik 2%','Turun 2%'),
+K('Lawan kata NISBI adalah …','Nisbi berarti relatif; lawannya mutlak (absolut).','Mutlak','Relatif','Samar','Tetap','Umum'),
+K('Padanan kata KREDIBEL adalah …','Kredibel berarti dapat dipercaya.','Dapat dipercaya','Berwenang','Berpengalaman','Terkenal','Berpendidikan'),
+K('TERMOMETER : SUHU = BAROMETER : …','Hubungan alat dan besaran yang diukur. Barometer mengukur tekanan udara.','Tekanan udara','Kelembapan','Kecepatan angin','Curah hujan','Ketinggian'),
+K('Tidak ada dosen yang malas. Sebagian peneliti adalah dosen. Kesimpulan yang tepat …','Peneliti yang berstatus dosen pasti tidak malas, jadi sebagian peneliti tidak malas.','Sebagian peneliti tidak malas','Semua peneliti tidak malas','Sebagian peneliti malas','Tidak ada peneliti yang malas','Tidak dapat disimpulkan'),
+K('Negasi dari "Semua dosen hadir dalam rapat" adalah …','Negasi "semua A adalah B" adalah "ada A yang bukan B".','Ada dosen yang tidak hadir dalam rapat','Semua dosen tidak hadir dalam rapat','Tidak ada dosen yang hadir dalam rapat','Sebagian dosen hadir dalam rapat','Semua yang hadir dalam rapat adalah dosen'),
+K('Jika rapat dimulai tepat waktu, maka semua agenda selesai. Agenda tidak semuanya selesai. Kesimpulannya …','Modus tollens: p → q dan ~q, maka ~p.','Rapat tidak dimulai tepat waktu','Rapat dimulai tepat waktu','Agenda terlalu banyak','Sebagian agenda selesai','Tidak dapat disimpulkan')
+]},
+{id:'tkp',g:'SKD',n:'TKP',t:'Tes Karakteristik Pribadi',q:[
+G('Anda ditugaskan mengajar di kampus daerah yang budayanya berbeda dari daerah asal Anda. Anda …','Sosial budaya: adaptasi aktif bernilai tertinggi.',['Mempelajari budaya setempat dan berbaur dengan masyarakat',5],['Beradaptasi sambil tetap menjaga kebiasaan positif sendiri',4],['Menyesuaikan diri seperlunya saat bekerja',3],['Lebih banyak bergaul dengan sesama pendatang',2],['Meminta pindah tugas',1]),
+G('Kampus menerapkan sistem informasi akademik baru dan banyak dosen senior kesulitan. Anda …','TIK: mempelajari dan membantu orang lain bernilai tertinggi.',['Mempelajarinya lalu membantu rekan yang kesulitan',5],['Mempelajarinya untuk keperluan sendiri',4],['Menunggu panduan resmi',3],['Meminta staf mengoperasikannya untuk Anda',2],['Menolak memakai sistem baru',1]),
+G('Di grup percakapan beredar kabar ujian dibatalkan, tetapi belum ada pengumuman resmi. Anda …','TIK dan profesionalisme: verifikasi sebelum menyebarkan.',['Memverifikasi ke pihak berwenang sebelum menyampaikan kepada mahasiswa',5],['Menunggu pengumuman resmi',4],['Menyampaikan kepada mahasiswa bahwa kabar itu belum pasti',3],['Meneruskan pesan itu ke grup mahasiswa',2],['Langsung mengumumkan bahwa ujian dibatalkan',1]),
+G('Rekan kerja membuat kesalahan yang berdampak pada laporan unit. Anda …','Jejaring kerja dan kerja sama: membantu sekaligus memperbaiki sistem.',['Membantu memperbaiki dan mengajak evaluasi bersama agar tidak terulang',5],['Memberi tahu kesalahannya secara pribadi',4],['Memperbaikinya diam-diam',3],['Membiarkannya',2],['Melaporkannya kepada atasan sambil menyalahkan',1]),
+G('Warga desa meminta bantuan kampus menganalisis air sumur yang diduga tercemar. Anda …','Pelayanan dan tridharma: menindaklanjuti secara terprogram.',['Menyusun program pengabdian bersama tim dan melibatkan mahasiswa',5],['Memberi saran teknis langsung',4],['Merujuk mereka ke laboratorium lain',3],['Meminta mereka mengirim surat resmi ke fakultas lalu menunggu',2],['Menolak karena tidak ada dalam program',1]),
+G('Atasan meminta Anda mengisi daftar hadir fiktif agar laporan kegiatan lengkap. Anda …','Profesionalisme dan integritas: menolak sambil memberi solusi sesuai aturan.',['Menolak dengan santun dan menawarkan cara melengkapi laporan sesuai aturan',5],['Menolak permintaan tersebut',4],['Meminta perintah tertulis terlebih dahulu',3],['Mengerjakan sebagian saja',2],['Menuruti permintaan atasan',1]),
+G('Seorang mahasiswa mengajukan keberatan atas nilainya dengan nada kasar. Anda …','Pelayanan: tetap tenang dan objektif.',['Tetap tenang dan memeriksa ulang lembar jawabannya bersama dia',5],['Memintanya datang lagi dengan sikap yang baik, lalu memeriksa',4],['Menyerahkan urusannya kepada prodi',3],['Menolak memeriksa karena sikapnya',2],['Mengancam akan menurunkan nilainya',1]),
+G('Prodi menjalin kegiatan dengan mitra luar negeri, sementara bahasa Inggris Anda belum lancar. Anda …','Pengembangan diri dan jejaring: tetap terlibat sambil belajar.',['Tetap terlibat sambil meningkatkan kemampuan bahasa Inggris',5],['Terlibat di bagian yang tidak banyak berbahasa Inggris',4],['Meminta rekan menjadi penerjemah',3],['Menghindari interaksi dengan mitra',2],['Menolak terlibat',1]),
+G('Rekan dosen yang berbeda agama mengundang Anda ke acara keluarganya. Anda …','Sosial budaya: menghargai dengan tetap menjaga keyakinan.',['Hadir dan menghormati tata cara acara sesuai keyakinan Anda',5],['Hadir sebentar',4],['Mengirim ucapan selamat',3],['Menolak dengan alasan sibuk',2],['Tidak menanggapi undangan',1]),
+G('Anda melihat mahasiswa membagikan selebaran berisi ajakan mengganti ideologi negara. Anda …','Anti radikalisme: dialog dan melapor sesuai prosedur.',['Mengajaknya berdialog dan melaporkan kepada pimpinan sesuai prosedur',5],['Melaporkan kepada pimpinan',4],['Merampas selebaran dan menegurnya dengan keras',3],['Memviralkannya di media sosial',2],['Mengabaikannya',1]),
+G('Pekerjaan Anda sedang banyak, lalu rekan meminta bantuan menyelesaikan tugasnya. Anda …','Kerja sama dan profesionalisme: membantu tanpa menelantarkan tugas sendiri.',['Membantu setelah mengatur prioritas pekerjaan sendiri',5],['Memberi arahan singkat agar ia bisa menyelesaikan sendiri',4],['Berjanji membantu nanti',3],['Membantu sampai pekerjaan sendiri terbengkalai',2],['Menolak dengan ketus',1]),
+G('Anda menemukan kekeliruan pada nilai mahasiswa yang sudah diumumkan. Anda …','Integritas dan profesionalisme: segera memperbaiki secara terbuka.',['Segera memperbaiki sesuai prosedur dan memberi tahu mahasiswa',5],['Memperbaiki dan melaporkannya kepada prodi',4],['Menunggu sampai ada mahasiswa yang mengajukan keberatan',3],['Membiarkan karena sudah terlanjur diumumkan',2],['Menutupi kekeliruan tersebut',1])
+]},
+{id:'etk',g:'SKB',n:'Etika & Tridharma',t:'Etika dan Tridharma Perguruan Tinggi',q:[
+K('Kewajiban perguruan tinggi untuk menyelenggarakan pendidikan, penelitian, dan pengabdian kepada masyarakat disebut …','Tridharma perguruan tinggi (UU 12/2012).','Tridharma perguruan tinggi','Otonomi perguruan tinggi','Kebebasan akademik','Penjaminan mutu','Statuta perguruan tinggi'),
+K('Kualifikasi akademik minimum dosen untuk program sarjana adalah …','UU 14/2005: lulusan program magister untuk program diploma dan sarjana.','Magister','Sarjana','Doktor','Profesi','Spesialis'),
+K('Kualifikasi akademik minimum dosen untuk program pascasarjana adalah …','UU 14/2005: lulusan program doktor untuk program pascasarjana.','Doktor','Magister','Profesor','Spesialis','Magister dengan jabatan Lektor Kepala'),
+K('Membimbing skripsi mahasiswa termasuk dharma …','Bimbingan skripsi adalah bagian dari pendidikan dan pengajaran.','Pendidikan dan pengajaran','Penelitian','Pengabdian kepada masyarakat','Penunjang','Administrasi akademik'),
+K('Kegiatan berikut yang termasuk dharma penelitian adalah …','Menghasilkan dan menyebarkan pengetahuan baru lewat artikel ilmiah termasuk penelitian.','Menulis artikel hasil riset di jurnal ilmiah','Membimbing praktik kerja lapangan','Memberi penyuluhan kepada kelompok tani','Menjadi panitia wisuda','Menyusun jadwal kuliah'),
+K('Jenjang jabatan akademik dosen setelah Lektor adalah …','Urutannya Asisten Ahli, Lektor, Lektor Kepala, Profesor.','Lektor Kepala','Profesor','Asisten Ahli','Guru Besar Madya','Lektor Utama'),
+K('Membuat data responden fiktif lalu menganalisisnya seolah-olah data nyata termasuk …','Fabrikasi: mengarang data yang tidak pernah ada.','Fabrikasi','Falsifikasi','Plagiat','Pengajuan jamak','Konflik kepentingan'),
+K('Mengubah angka hasil uji laboratorium agar sesuai hipotesis termasuk …','Falsifikasi: memanipulasi atau mengubah data atau hasil.','Falsifikasi','Fabrikasi','Plagiat','Kepengarangan yang tidak sah','Pengajuan jamak'),
+K('Mengirimkan naskah yang sama ke dua jurnal secara bersamaan termasuk …','Pengajuan jamak.','Pengajuan jamak','Plagiat','Fabrikasi','Falsifikasi','Konflik kepentingan'),
+K('Memasukkan sebagian tulisan sendiri yang sudah terbit ke artikel baru tanpa menyebut sumbernya termasuk …','Plagiat, termasuk mengambil karya sendiri yang sudah diterbitkan tanpa menyebut sumber (auto-plagiat).','Plagiat','Pengajuan jamak','Fabrikasi','Konflik kepentingan','Parafrasa yang sah'),
+K('Tidak mencantumkan nama mahasiswa yang ikut menganalisis data dan menulis naskah sebagai penulis termasuk …','Kepengarangan yang tidak sah: menghilangkan nama orang yang berkontribusi (ghost author) atau menambahkan yang tidak berkontribusi (gift author).','Kepengarangan yang tidak sah','Plagiat','Konflik kepentingan','Falsifikasi','Pengajuan jamak'),
+K('Wewenang dosen yang memiliki otoritas dan wibawa ilmiah untuk menyatakan secara terbuka dan bertanggung jawab hal-hal tentang cabang ilmunya disebut …','Kebebasan mimbar akademik (UU 12/2012).','Kebebasan mimbar akademik','Kebebasan akademik','Otonomi keilmuan','Otonomi perguruan tinggi','Hak kekayaan intelektual'),
+K('Dosen menggunakan kendaraan dinas hanya untuk keperluan dinas dan mencatat penggunaannya. Nilai BerAKHLAK yang paling tercermin adalah …','Akuntabel: bertanggung jawab, cermat, dan menggunakan barang milik negara secara efisien.','Akuntabel','Adaptif','Harmonis','Kolaboratif','Kompeten'),
+K('Dosen terus berinovasi dalam metode mengajar dan cepat menyesuaikan diri dengan kurikulum baru. Nilai BerAKHLAK yang paling tercermin adalah …','Adaptif: cepat menyesuaikan diri dan terus berinovasi.','Adaptif','Loyal','Akuntabel','Berorientasi pelayanan','Harmonis'),
+K('Seorang dosen ASN mengunggah ajakan memilih calon tertentu di media sosial pada masa pemilu. Tindakan ini melanggar …','Netralitas ASN dalam pemilu.','Netralitas ASN','Kebebasan akademik','Integritas akademik','Hak berserikat','Otonomi keilmuan'),
+K('Peraturan terbaru yang mengatur profesi, karier, dan penghasilan dosen adalah …','Permendiktisaintek 52/2025, yang menggantikan Permendikbudristek 44/2024.','Permendiktisaintek 52/2025','Permendikbudristek 39/2021','Permendiknas 17/2010','UU 20/2023','PP 37/2009')
+]},
+{id:'eng',g:'SKB',n:'Bahasa Inggris',t:'Literasi Bahasa Inggris',q:[
+K('Each of the participants ___ a consent form before the interview.','"Each of" is singular, so the verb is singular: has signed.','has signed','have signed','were signing','are signed','sign'),
+K('The samples collected in the field ___ analyzed last month.','The subject "samples" is plural and the time is past: were analyzed.','were','was','are','has been','is'),
+K('She has worked at the university ___ 2018.','"Since" is used with a starting point in time and the present perfect.','since','for','in','at','from'),
+K('If I ___ more funding, I would hire two research assistants.','Second conditional: If + past simple, would + base verb.','had','have','will have','had had','would have'),
+K('___ the heavy rain, the seminar continued as planned.','"Despite" is followed by a noun phrase. "Although" needs a clause.','Despite','Although','Because','Even though','However'),
+K('The professor ___ book won the national award will give a lecture tomorrow.','"Whose" shows possession: the professor’s book.','whose','who','whom','which','that'),
+K('The committee recommended ___ the submission deadline.','"Recommend" is followed by a gerund.','extending','to extend','extend','extended','to extending'),
+K('We decided ___ the survey online to reach more respondents.','"Decide" is followed by a to-infinitive.','to conduct','conducting','conduct','conducted','to conducting'),
+K('The new curriculum is flexible, practical, and ___.','Parallel structure: three adjectives.','affordable','it is affordable','affordably','afford','affordability'),
+K('The findings corroborate earlier studies. "Corroborate" is closest in meaning to …','To corroborate is to confirm or support.','confirm','contradict','replace','summarize','ignore'),
+K('This approach is not feasible with our current budget. "Feasible" means …','Feasible means possible or practical to do.','possible to do','very expensive','widely known','highly accurate','legally required'),
+K('The new tuition policy will ___ students from low-income families.','"Affect" is the verb meaning to have an influence on. "Effect" is usually a noun.','affect','effect','effective','affection','effects'),
+K('Open educational resources (OER) are teaching materials that anyone can use, adapt, and share at no cost. They can reduce what students spend on textbooks. However, some lecturers hesitate to adopt OER because they worry about quality and about the time needed to adapt the materials to their courses.\n\nWhat is the passage mainly about?','The passage presents the benefit of OER and the concerns that slow their adoption.','The benefits of OER and the concerns that limit their adoption','The high price of textbooks','How to write teaching materials','Why students prefer printed books','The history of open educational resources'),
+K('(Same passage) According to the passage, why do some lecturers hesitate to use OER?','The text says they worry about quality and the time needed to adapt the materials.','They worry about quality and the time needed to adapt them','OER are too expensive','Students do not like OER','OER cannot be shared','Their universities forbid OER'),
+K('(Same passage) The word "adapt" is closest in meaning to …','To adapt is to change or modify something to suit a new purpose.','modify','adopt','purchase','translate','evaluate')
+]},
+{id:'nal',g:'SKB',n:'Penalaran',t:'Penalaran dan Pemecahan Masalah',q:[
+K('Jika seminar diadakan, maka semua dosen hadir. Ternyata ada dosen yang tidak hadir. Kesimpulannya …','Modus tollens: "semua dosen hadir" salah, maka seminar tidak diadakan.','Seminar tidak diadakan','Seminar diadakan','Sebagian dosen hadir','Seminar ditunda','Tidak dapat disimpulkan'),
+K('Lima dosen P, Q, R, S, T duduk berderet di kursi 1–5. P di kursi 1, T di kursi 3. R duduk tepat di sebelah kanan Q (nomor kursi R = Q + 1). S tidak di kursi 5. Siapa yang duduk di kursi 5?','Kursi kosong: 2, 4, 5. Pasangan Q–R berurutan hanya bisa 4–5. Maka Q di 4, R di 5, S di 2.','R','Q','S','T','P'),
+K('Persentase kelulusan tepat waktu naik dari 60% menjadi 75%. Kenaikan relatifnya sebesar …','(75 − 60) / 60 = 15/60 = 25%. Kenaikannya 15 poin persen atau 25% secara relatif.','25%','15%','20%','12,5%','75%'),
+K('Seleksi asisten dinilai dengan bobot tes tulis 40% dan wawancara 60%. A: tulis 80, wawancara 70. B: tulis 70, wawancara 78. C: tulis 90, wawancara 65. Skor tertinggi diraih …','A = 32 + 42 = 74. B = 28 + 46,8 = 74,8. C = 36 + 39 = 75. Tertinggi C.','C','A','B','A dan B sama','Ketiganya sama'),
+K('"Prodi X perlu menambah kuota mahasiswa baru karena jumlah pendaftarnya meningkat selama tiga tahun terakhir." Asumsi yang mendasari argumen ini adalah …','Argumen itu hanya masuk akal bila kenaikan pendaftar mencerminkan permintaan yang akan berlanjut.','Kenaikan pendaftar mencerminkan permintaan yang akan berlanjut','Prodi lain juga menambah kuota','Biaya kuliah di prodi X murah','Mahasiswa prodi X lulus tepat waktu','Dosen prodi X bergelar doktor'),
+K('"Pelatihan menulis artikel berhasil, karena setelah pelatihan jumlah publikasi dosen naik 40%." Pernyataan yang paling melemahkan argumen ini adalah …','Insentif publikasi adalah penjelasan alternatif bagi kenaikan itu, sehingga melemahkan klaim bahwa pelatihan penyebabnya.','Pada tahun yang sama kampus memberi insentif besar untuk setiap publikasi','Pelatihan diikuti oleh banyak dosen','Pelatihan diberikan oleh pakar internasional','Jumlah publikasi di kampus lain juga dicatat','Peserta pelatihan merasa puas'),
+K('"Usul Dr. X tentang kurikulum tidak perlu didengar karena ia baru dua tahun menjadi dosen." Kesalahan logika dalam pernyataan ini adalah …','Ad hominem: menyerang pribadi pengusul, bukan menilai isi usulnya.','Ad hominem','Dilema palsu','Generalisasi tergesa-gesa','Penalaran melingkar','Lereng licin'),
+K('"Kita hanya punya dua pilihan: menaikkan UKT atau menutup prodi." Kesalahan logika dalam pernyataan ini adalah …','Dilema palsu: seolah hanya ada dua pilihan, padahal ada alternatif lain (efisiensi, hibah, kerja sama).','Dilema palsu','Ad hominem','Post hoc','Otoritas tidak relevan','Penalaran melingkar'),
+K('Jumlah mahasiswa baru: 2023 = 400, 2024 = 500, 2025 = 450. Perubahan dari 2024 ke 2025 adalah …','(450 − 500) / 500 = −10%.','Turun 10%','Turun 50%','Turun 11,1%','Naik 12,5%','Turun 5%'),
+K('Rasio dosen terhadap mahasiswa yang ditargetkan adalah 1 : 25. Jika jumlah mahasiswa 1.000, jumlah dosen minimal adalah …','1.000 / 25 = 40.','40','25','45','50','35'),
+K('Empat dosen K, L, M, N dibagi ke dua tim berisi masing-masing dua orang. K dan L tidak boleh satu tim. M harus satu tim dengan K. Siapa yang satu tim dengan L?','K bersama M, sehingga L hanya bisa bersama N.','N','M','K','M atau N','Tidak dapat ditentukan'),
+K('Banyak mahasiswa terlambat mengumpulkan tugas di LMS karena server sering lambat menjelang tenggat. Solusi yang paling menyelesaikan akar masalah adalah …','Akar masalahnya kapasitas server saat beban puncak. Solusi terbaik menangani kapasitas itu, ditambah langkah sementara agar beban tidak menumpuk.','Berkoordinasi dengan unit TIK menambah kapasitas server dan sementara itu membuat tenggat tidak bersamaan','Memberi sanksi kepada mahasiswa yang terlambat','Meniadakan tenggat pengumpulan tugas','Meminta semua tugas dikirim lewat email pribadi dosen','Meminta mahasiswa mengumpulkan lebih awal tanpa perubahan lain'),
+K('Hari ini Anda memiliki beberapa tugas. Mana yang sebaiknya dikerjakan pertama?','Penting dan mendesak dikerjakan lebih dulu.','Laporan hibah dengan tenggat besok pagi','Membaca artikel untuk penelitian tahun depan','Merapikan berkas lama di komputer','Membalas undangan seminar bulan depan','Memperbarui foto profil di laman kampus'),
+K('Semua penerima hibah wajib menyerahkan laporan kemajuan. Dr. Y tidak wajib menyerahkan laporan kemajuan. Kesimpulannya …','Modus tollens: jika penerima hibah maka wajib lapor. Tidak wajib lapor, maka bukan penerima hibah.','Dr. Y bukan penerima hibah','Dr. Y penerima hibah','Dr. Y sudah menyerahkan laporan','Sebagian penerima hibah tidak wajib lapor','Tidak dapat disimpulkan'),
+K('Di prodi A, 80% lulusan bekerja dalam enam bulan; di prodi B, 60%. Kesimpulan yang paling tepat dari data ini adalah …','Data hanya menunjukkan perbedaan proporsi. Klaim tentang kualitas, gaji, atau penyebab melampaui data.','Proporsi lulusan yang bekerja dalam enam bulan lebih tinggi di prodi A','Kualitas pengajaran prodi A lebih baik','Lulusan prodi A bergaji lebih tinggi','Prodi B harus ditutup','Jumlah lulusan prodi A lebih banyak')
+]},
+{id:'psi',g:'SKB',n:'Psikologi',t:'Dimensi Psikologi',q:[
+G('Saat Anda presentasi di seminar, seorang peserta mengkritik metode Anda dengan keras. Anda …','Stabilitas emosi: menanggapi dengan tenang dan berbasis argumen.',['Berterima kasih, menjelaskan alasan metodologis, dan mencatat masukannya',5],['Mencatat kritik dan berjanji menindaklanjutinya',4],['Menjawab singkat lalu beralih ke penanya lain',3],['Diam saja',2],['Membalas dengan nada tinggi',1]),
+G('Proposal hibah Anda ditolak dua tahun berturut-turut. Anda …','Orientasi berprestasi: belajar dari kegagalan.',['Meminta umpan balik reviewer, memperbaiki proposal, lalu mengajukan lagi',5],['Bergabung dengan tim yang sudah berpengalaman',4],['Mencoba skema hibah lain tanpa evaluasi',3],['Berhenti mengajukan untuk sementara waktu',2],['Menyimpulkan penilaiannya tidak adil dan berhenti mencoba',1]),
+G('Minggu ini ada tiga tenggat pekerjaan sekaligus. Anda …','Ketahanan kerja: mengatur prioritas.',['Menyusun prioritas berdasarkan urgensi dan dampak, lalu mengerjakan bertahap',5],['Berkomunikasi dengan pihak terkait untuk menyesuaikan salah satu tenggat',4],['Mengerjakan semuanya sekaligus',3],['Mengerjakan yang paling disukai lebih dulu',2],['Menunda sampai mendekati tenggat',1]),
+G('Rekan satu tim memiliki gaya kerja yang sangat berbeda dengan Anda. Anda …','Kerja sama: menyepakati cara kerja bersama.',['Membicarakan pembagian kerja dan cara komunikasi yang disepakati bersama',5],['Menyesuaikan diri dengan gayanya',4],['Bekerja terpisah dan bertemu saat perlu saja',3],['Mengeluhkannya kepada rekan lain',2],['Meminta pindah tim',1]),
+G('Kebijakan kurikulum berubah di tengah semester. Anda …','Adaptabilitas: menyesuaikan segera.',['Mempelajari perubahan, segera menyesuaikan RPS, dan memberi tahu mahasiswa',5],['Menyesuaikan secara bertahap',4],['Menunggu semester depan',3],['Tetap memakai cara lama sampai ditegur',2],['Memprotes dan menolak perubahan',1]),
+G('Anda menyadari ada kesalahan perhitungan pada artikel Anda yang sudah terbit. Anda …','Integritas: mengoreksi secara terbuka.',['Menghubungi editor untuk menerbitkan koreksi (erratum)',5],['Berdiskusi dengan rekan penulis lalu menindaklanjuti',4],['Memperbaikinya di artikel berikutnya',3],['Membiarkan karena kesalahannya kecil',2],['Menutupi kesalahan tersebut',1]),
+G('Pimpinan menetapkan target publikasi yang lebih tinggi dari biasanya. Anda …','Orientasi berprestasi: merencanakan pencapaian.',['Menyusun rencana penelitian dan jadwal menulis yang realistis untuk mencapainya',5],['Mencari kolaborator',4],['Berusaha semampunya',3],['Menganggap target itu tidak realistis',2],['Mengabaikan target tersebut',1]),
+G('Mahasiswa bimbingan menangis karena masalah pribadi saat sesi bimbingan. Anda …','Empati dan kepedulian: mendengarkan dan merujuk bila perlu.',['Mendengarkan dengan empati, memberi waktu, dan merujuk ke layanan konseling bila perlu',5],['Menunda bimbingan dan menjadwalkan ulang',4],['Melanjutkan bimbingan seperti biasa',3],['Memintanya menyelesaikan masalahnya dulu',2],['Menegurnya karena dianggap tidak profesional',1])
+]}
+];
+// acak urutan pilihan secara tetap (sama untuk semua pengunjung)
+const rng=seed=>()=>((seed=Math.imul(seed^seed>>>15,seed|1)+0x6d2b79f5|0,((seed^seed>>>13)>>>0)%100000)/100000);
+S.forEach((s,si)=>s.q.forEach((q,qi)=>{const r=rng(si*131+qi*17+7);for(let i=q.o.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[q.o[i],q.o[j]]=[q.o[j],q.o[i]]}q.pick=null}));
+const $=id=>document.getElementById(id),L='ABCDE';
+let cur='twk',showKeys=false;
+$('tabs').innerHTML=S.map(s=>`<a href="#${s.id}" data-id="${s.id}"><i>${s.g}</i>${s.n} <i>${s.q.length}</i></a>`).join('');
+function card(s,q,i){const shown=q.pick!=null||showKeys;const best=Math.max(...q.o.map(o=>o[1]));
+ const v=q.pick==null?'':q.g?`<span class="verdict">Skor Anda ${q.o[q.pick][1]} dari 5.</span>`:(q.o[q.pick][1]===5?'<span class="verdict" style="color:var(--ok)">Benar.</span>':'<span class="verdict" style="color:var(--acc)">Belum tepat.</span>');
+ const key=q.g?`Skor tertinggi: ${L[q.o.findIndex(o=>o[1]===best)]}.`:`Kunci: ${L[q.o.findIndex(o=>o[1]===5)]}.`;
+ return `<article class="q${shown?' shown':''}" data-s="${s.id}" data-i="${i}"><div class="n">Soal ${i+1} · ${s.n}</div><div class="t">${q.t}</div>
+ ${q.o.map((o,j)=>{let c='';if(shown){if(o[1]===best)c='right';else if(j===q.pick)c='wrong'}if(j===q.pick)c+=' pick';return `<button class="o ${c}" data-j="${j}" ${shown?'aria-disabled="true"':''}><span class="k">${L[j]}</span><span>${o[0]}</span>${shown&&q.g?`<span class="s">skor ${o[1]}</span>`:''}</button>`}).join('')}
+ <div class="ex">${v}<b>${key}</b> ${q.e}</div></article>`}
+function render(){const s=S.find(x=>x.id===cur);
+ $('body').innerHTML=`<div class="sh"><span class="pill">${s.g}</span><h2>${s.t}</h2></div><p class="lead">${s.q.length} soal. ${s.q[0].g?'Setiap pilihan bernilai 1–5; pilihan dengan skor tertinggi ditandai hijau.':'Benar bernilai 5, salah 0.'}</p>`+s.q.map((q,i)=>card(s,q,i)).join('');
+ document.querySelectorAll('#tabs a').forEach(a=>a.setAttribute('aria-current',a.dataset.id===cur));
+ const t=document.querySelector(`#tabs a[data-id="${cur}"]`);t&&t.scrollIntoView({block:'nearest',inline:'center'});
+ $('keys').textContent=showKeys?'Sembunyikan kunci':'Tampilkan semua kunci';score()}
+function score(){const s=S.find(x=>x.id===cur),a=s.q.filter(q=>q.pick!=null);const got=a.reduce((t,q)=>t+q.o[q.pick][1],0);
+ $('score').innerHTML=s.q[0].g?`Dijawab <b>${a.length}/${s.q.length}</b> · skor <b>${got}</b> dari ${a.length*5}`:`Dijawab <b>${a.length}/${s.q.length}</b> · benar <b>${a.filter(q=>q.o[q.pick][1]===5).length}</b>`}
+$('body').addEventListener('click',e=>{const b=e.target.closest('.o');if(!b)return;const art=b.closest('.q');const s=S.find(x=>x.id===art.dataset.s),q=s.q[+art.dataset.i];
+ if(q.pick!=null||showKeys)return;q.pick=+b.dataset.j;art.outerHTML=card(s,q,+art.dataset.i);score()});
+$('keys').onclick=()=>{showKeys=!showKeys;render()};
+$('reset').onclick=()=>{S.find(x=>x.id===cur).q.forEach(q=>q.pick=null);showKeys=false;render();scrollTo(0,0)};
+function route(){const id=(location.hash||'#twk').slice(1);cur=S.some(s=>s.id===id)?id:'twk';render()}
+addEventListener('hashchange',()=>{route();document.querySelector('.tabs').scrollIntoView({block:'start'})});route();
+}
+</script>
+</body>
+</html>

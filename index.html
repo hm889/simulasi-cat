@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Simulasi CAT Dosen</title>
-<meta name="claude:search" content="Simulasi ujian CAT untuk seleksi pengadaan khusus PNS dosen: latihan SKD (TWK, TIU, TKP) dan SKB (etika dan tridharma, bahasa Inggris, penalaran, dimensi psikologi). Peserta memilih paket, menjawab soal pilihan ganda dengan timer dan navigasi nomor soal, lalu melihat skor per subtes, nilai integrasi 40/60, dan pembahasan, dengan tautan ke halaman materi. Tampilan bergaya layar ujian berbasis komputer dengan pita biru tua.">
+<meta name="claude:search" content="Simulasi ujian CAT untuk seleksi pengadaan khusus PNS dosen: latihan SKD (TWK, TIU, TKP) dan SKB (etika dan tridharma, bahasa Inggris, penalaran, dimensi psikologi). Peserta memilih paket, menjawab soal pilihan ganda dengan timer dan navigasi nomor soal, lalu melihat skor per subtes, nilai integrasi 40/60, dan pembahasan, dengan tautan ke halaman materi dan bank soal, disusun oleh Hafiz Muhardi dari Universitas Tanjungpura. Tampilan bergaya layar ujian berbasis komputer dengan pita biru tua.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -31,11 +31,11 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .clock{font:700 28px "Red Hat Display",sans-serif;font-variant-numeric:tabular-nums;background:#ffffff14;border-radius:12px;padding:6px 16px;white-space:nowrap}
 .clock.low{background:var(--acc)}
 .mat{display:inline-flex;align-items:center;margin-top:12px;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid #ffffff55;color:#fff;text-decoration:none;font-weight:700;font-size:15px}
-.mat[hidden]{display:none}.mat:hover{background:#ffffff1a}.mat:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.links{display:flex;flex-wrap:wrap;gap:8px}.links[hidden]{display:none}.top .who{margin-top:10px;font-size:13px;color:#c4cde6}.top .who b{color:#fff}.mat:hover{background:#ffffff1a}.mat:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .clock small{display:block;font:500 12px "Red Hat Text";color:#c4cde6}
 </style>
 <header class="top"><div class="wrap">
-  <div><h1>Simulasi CAT Pengadaan Khusus PNS Dosen</h1><p>Latihan SKD + SKB. Soal buatan sendiri untuk berlatih, bukan soal resmi BKN atau Kemendiktisaintek.</p><a class="mat" id="matLink" href="https://hm889.github.io/simulasi-cat/materi.html">Pelajari materi SKD dan SKB →</a></div>
+  <div><h1>Simulasi CAT Pengadaan Khusus PNS Dosen</h1><p>Latihan SKD + SKB. Soal buatan sendiri untuk berlatih, bukan soal resmi BKN atau Kemendiktisaintek.</p><div class="links" id="matLink"><a class="mat" href="https://hm889.github.io/simulasi-cat/materi.html">Pelajari materi →</a><a class="mat" href="https://hm889.github.io/simulasi-cat/banksoal.html">Bank soal + kunci →</a></div><p class="who">Disusun oleh <b>Hafiz Muhardi</b> · Universitas Tanjungpura</p></div>
   <div class="clock" id="clock" hidden><small id="secName">Sisa waktu</small><span id="time">00:00</span></div>
 </div></header>
 
