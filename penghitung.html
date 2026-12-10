@@ -1,0 +1,50 @@
+<!-- ===== Penghitung pengunjung & simulasi =====
+     Tempel blok ini tepat sebelum </body> di index.html -->
+<style>
+.stat-cat{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0 4px}
+.stat-cat div{flex:1 1 140px;border:1px solid rgba(127,127,127,.3);border-radius:10px;padding:10px 14px}
+.stat-cat b{display:block;font-size:1.5rem;font-variant-numeric:tabular-nums}
+.stat-cat span{font-size:.85rem;opacity:.75}
+</style>
+<script>
+(function(){
+  var API='https://countapi.mileshilliard.com/api/v1/';
+  var K={kunjungan:'hm889-simcat-pengunjung',mulai:'hm889-simcat-mulai',selesai:'hm889-simcat-selesai'};
+  var fmt=function(v){return Number(v||0).toLocaleString('id-ID')};
+
+  // Kotak statistik di halaman depan (lobby)
+  var box=document.createElement('div');
+  box.className='stat-cat';
+  box.innerHTML='<div><b id="stKunjungan">…</b><span>pengunjung</span></div>'+
+                '<div><b id="stMulai">…</b><span>simulasi dikerjakan</span></div>'+
+                '<div><b id="stSelesai">…</b><span>simulasi selesai</span></div>';
+  var wrap=document.querySelector('#lobby .wrap')||document.getElementById('lobby');
+  if(wrap) wrap.appendChild(box);
+
+  function tampil(id,v){var el=document.getElementById(id);if(el)el.textContent=fmt(v)}
+  function panggil(aksi,key,id){
+    return fetch(API+aksi+'/'+key).then(function(r){return r.ok?r.json():{value:0}})
+      .then(function(d){tampil(id,d.value)}).catch(function(){tampil(id,0)});
+  }
+
+  // Pengunjung: dihitung sekali per sesi browser (refresh tidak menambah)
+  var sudah=false;try{sudah=sessionStorage.getItem('simcatVisit')}catch(e){}
+  if(!sudah){try{sessionStorage.setItem('simcatVisit','1')}catch(e){}panggil('hit',K.kunjungan,'stKunjungan')}
+  else panggil('get',K.kunjungan,'stKunjungan');
+  panggil('get',K.mulai,'stMulai');
+  panggil('get',K.selesai,'stSelesai');
+
+  // Simulasi dikerjakan: setiap klik "Mulai ujian" atau "Ulangi paket ini"
+  ['start','again'].forEach(function(id){
+    var b=document.getElementById(id);
+    if(b) b.addEventListener('click',function(){panggil('hit',K.mulai,'stMulai')});
+  });
+
+  // Simulasi selesai: saat halaman nilai muncul (klik Selesai atau waktu habis)
+  var res=document.getElementById('res');
+  if(res) new MutationObserver(function(){
+    if(!res.hidden) panggil('hit',K.selesai,'stSelesai');
+  }).observe(res,{attributes:true,attributeFilter:['hidden']});
+})();
+</script>
+<!-- ===== akhir penghitung ===== -->
