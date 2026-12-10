@@ -30,12 +30,13 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .top p{margin:4px 0 0;color:#c4cde6;font-size:14px}
 .clock{font:700 28px "Red Hat Display",sans-serif;font-variant-numeric:tabular-nums;background:#ffffff14;border-radius:12px;padding:6px 16px;white-space:nowrap}
 .clock.low{background:var(--acc)}
+.nav{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}.nav[hidden]{display:none}.nav a{color:#fff;text-decoration:none;border:1px solid #ffffff40;border-radius:999px;padding:6px 14px;font-size:14px;font-weight:500;min-height:36px;display:flex;align-items:center}.nav a:hover{background:#ffffff1a}.nav a[aria-current=page]{background:#fff;color:var(--band)}.nav a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .mat{display:inline-flex;align-items:center;margin-top:12px;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid #ffffff55;color:#fff;text-decoration:none;font-weight:700;font-size:15px}
 .links{display:flex;flex-wrap:wrap;gap:8px}.links[hidden]{display:none}.top .who{margin-top:10px;font-size:13px;color:#c4cde6}.top .who b{color:#fff}.mat:hover{background:#ffffff1a}.mat:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .clock small{display:block;font:500 12px "Red Hat Text";color:#c4cde6}
 </style>
 <header class="top"><div class="wrap">
-  <div><h1>Simulasi CAT Pengadaan Khusus PNS Dosen</h1><p>Latihan SKD + SKB. Soal buatan sendiri untuk berlatih, bukan soal resmi BKN atau Kemendiktisaintek.</p><div class="links" id="matLink"><a class="mat" href="https://hm889.github.io/simulasi-cat/materi.html">Pelajari materi →</a><a class="mat" href="https://hm889.github.io/simulasi-cat/banksoal.html">Bank soal + kunci →</a></div><p class="who">Disusun oleh <b>Hafiz Muhardi</b> · Universitas Tanjungpura</p></div>
+  <div><nav class="nav" id="topNav" aria-label="Halaman"><a href="https://hm889.github.io/simulasi-cat/" aria-current="page">Simulasi CAT</a><a href="https://hm889.github.io/simulasi-cat/materi.html">Materi</a><a href="https://hm889.github.io/simulasi-cat/banksoal.html">Bank Soal</a></nav><h1>Simulasi CAT Pengadaan Khusus PNS Dosen</h1><p>Latihan SKD + SKB. Soal buatan sendiri untuk berlatih, bukan soal resmi BKN atau Kemendiktisaintek.</p><div class="links" id="matLink"><a class="mat" href="https://hm889.github.io/simulasi-cat/materi.html">Pelajari materi →</a><a class="mat" href="https://hm889.github.io/simulasi-cat/banksoal.html">Bank soal + kunci →</a></div><p class="who">Disusun oleh <b>Hafiz Muhardi</b> · Universitas Tanjungpura</p></div>
   <div class="clock" id="clock" hidden><small id="secName">Sisa waktu</small><span id="time">00:00</span></div>
 </div></header>
 
@@ -170,7 +171,7 @@ let mode=MODES[0],items=[],cur=0,left=0,timer=null,filter='all';
 const L='ABCDE';
 $('modes').innerHTML=MODES.map(m=>{const n=m.secs.reduce((s,k)=>s+Math.min(m.c[k],Q[k].length),0);return `<button class="mode" data-m="${m.id}" aria-pressed="${m===mode}"><h3>${m.n}</h3><p>${m.d}</p><b>${n} soal · ${n} menit</b></button>`}).join('');
 $('modes').onclick=e=>{const b=e.target.closest('.mode');if(!b)return;mode=MODES.find(m=>m.id===b.dataset.m);document.querySelectorAll('.mode').forEach(x=>x.setAttribute('aria-pressed',x===b))};
-const show=v=>{['lobby','exam','res'].forEach(x=>$(x).hidden=x!==v);$('clock').hidden=v!=='exam';$('matLink').hidden=v==='exam';scrollTo(0,0)};
+const show=v=>{['lobby','exam','res'].forEach(x=>$(x).hidden=x!==v);$('clock').hidden=v!=='exam';$('matLink').hidden=v==='exam';$('topNav').hidden=v==='exam';scrollTo(0,0)};
 function start(){
   items=mode.secs.flatMap(s=>shuf(Q[s]).slice(0,mode.c[s]).map(q=>({...q,s,o:shuf(q.o),ans:null,flag:false})));
   cur=0;left=items.length*60;clearInterval(timer);timer=setInterval(tick,1000);tick(true);show('exam');render();
