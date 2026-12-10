@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulasi CAT Dosen</title>
+<meta name="claude:search" content="Simulasi ujian CAT untuk seleksi pengadaan khusus PNS dosen: latihan SKD (TWK, TIU, TKP) dan SKB (etika dan tridharma, bahasa Inggris, penalaran, dimensi psikologi). Peserta memilih paket, menjawab soal pilihan ganda dengan timer dan navigasi nomor soal, lalu melihat skor per subtes, nilai integrasi 40/60, dan pembahasan. Tampilan bergaya layar ujian berbasis komputer dengan pita biru tua.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tenang, fokus, seperti ruang ujian. IDEA: layar CAT di lokasi tes. PICTURE: soal aktif + papan nomor soal.
+   COLOUR: pita oxford blue, panel putih, magenta untuk hasil. TYPE: Red Hat Display + Red Hat Text. LAYOUT: soal kiri, papan nomor kanan; menumpuk di ponsel. */
+:root{color-scheme:light dark;--bg:light-dark(#eef1f7,#070f26);--panel:light-dark(#fff,#0f1a3a);--ink:light-dark(#0e1530,#e8ecf8);--mute:light-dark(#5a6482,#9aa6c8);--line:light-dark(#d7dcea,#24315a);--band:#0b1f4b;--acc:#e0115f;--ok:light-dark(#0b7a4b,#4fd19a);--warn:light-dark(#b26a00,#ffbf5c);--sel:light-dark(#e6ecfb,#1b2b5c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.1;text-wrap:balance;margin:0}
+button{font:inherit;cursor:pointer;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:0 16px}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--band);color:#fff;padding:22px 0}
+.top .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
+.top h1{font-size:clamp(22px,3vw,32px)}
+.top p{margin:4px 0 0;color:#c4cde6;font-size:14px}
+.clock{font:700 28px "Red Hat Display",sans-serif;font-variant-numeric:tabular-nums;background:#ffffff14;border-radius:12px;padding:6px 16px;white-space:nowrap}
+.clock.low{background:var(--acc)}
+.clock small{display:block;font:500 12px "Red Hat Text";color:#c4cde6}
+</style>
+<header class="top"><div class="wrap">
+  <div><h1>Simulasi CAT Pengadaan Khusus PNS Dosen</h1><p>Latihan SKD + SKB. Soal buatan sendiri untuk berlatih, bukan soal resmi BKN atau Kemendiktisaintek.</p></div>
+  <div class="clock" id="clock" hidden><small id="secName">Sisa waktu</small><span id="time">00:00</span></div>
+</div></header>
+
+<style>
+.lobby{padding:28px 0 48px}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin:18px 0}
+.mode{background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:20px;text-align:left;min-height:0;display:block;width:100%}
+.mode[aria-pressed=true]{border-color:var(--band);box-shadow:0 0 0 3px #0b1f4b33}
+:root[data-theme=dark] .mode[aria-pressed=true]{border-color:#8fa8ff}
+.mode h3{font-size:20px;margin-bottom:6px}.mode p{margin:0;color:var(--mute);font-size:14px}
+.mode b{display:block;margin-top:10px;font-size:15px}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
+.card h3{font-size:18px;margin-bottom:8px}.card ul{margin:0;padding-left:20px}.card li{margin:4px 0}
+.go{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700;font-size:18px;padding:0 28px;min-height:52px}
+.note{font-size:13px;color:var(--mute)}
+</style>
+<main id="lobby" class="lobby"><div class="wrap">
+  <h2 style="font-size:clamp(24px,3vw,34px)">Pilih paket latihan</h2>
+  <div class="modes" id="modes"></div>
+  <button class="go" id="start">Mulai ujian</button>
+  <p class="note">Waktu: 1 menit per soal. Tombol 1–5 atau A–E untuk memilih jawaban, panah kiri/kanan untuk pindah soal.</p>
+  <div class="info" style="margin-top:24px">
+    <div class="card"><h3>Cara penilaian di simulasi ini</h3><ul>
+      <li>TWK, TIU, Etika & Tridharma, Bahasa Inggris, Penalaran: benar 5, salah atau kosong 0.</li>
+      <li>TKP dan Dimensi Psikologi: setiap pilihan bernilai 1–5, tidak ada jawaban yang salah total.</li>
+      <li>Nilai akhir = 40% persentase SKD + 60% persentase SKB, sesuai bobot di pengumuman.</li></ul></div>
+    <div class="card"><h3>Perlu diingat</h3><ul>
+      <li>Panitia belum mengumumkan jumlah soal, durasi, dan ambang batas resmi untuk seleksi ini.</li>
+      <li>SKD dan SKB asli diselenggarakan di hari yang sama dengan CAT, 13–16 Januari 2027.</li>
+      <li>Setiap percobaan mengacak urutan pilihan jawaban.</li></ul></div>
+  </div>
+</div></main>
+
+<style>
+.exam{padding:20px 0 48px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;align-items:start}
+@media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
+.qcard{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,28px)}
+.tag{display:inline-block;background:var(--band);color:#fff;border-radius:999px;padding:3px 12px;font-size:13px;font-weight:700}
+:root[data-theme=dark] .tag{background:#2a3f7a}
+.qn{color:var(--mute);font-size:14px;margin-left:8px}
+.qt{font-size:17px;margin:14px 0 18px;white-space:pre-line}
+.opt{display:flex;gap:12px;width:100%;text-align:left;align-items:flex-start;padding:12px 14px;margin:8px 0;height:auto;line-height:1.45}
+.opt .k{flex:none;width:28px;height:28px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-weight:700;font-size:14px}
+.opt[aria-pressed=true]{background:var(--sel);border-color:var(--band)}
+.opt[aria-pressed=true] .k{background:var(--band);color:#fff;border-color:var(--band)}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;justify-content:space-between}
+.ctl .r{display:flex;gap:10px;flex-wrap:wrap}
+.flag[aria-pressed=true]{background:var(--warn);border-color:var(--warn);color:#fff}
+.side{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;position:sticky;top:12px}
+@media(max-width:820px){.side{position:static}}
+.side h3{font-size:16px;margin:10px 0 6px}
+.nums{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:6px}
+.nums button{padding:0;min-height:40px;font-size:14px;font-weight:700}
+.nums .a{background:var(--band);color:#fff;border-color:var(--band)}
+.nums .f{background:var(--warn);color:#fff;border-color:var(--warn)}
+.nums .c{outline:3px solid var(--acc);outline-offset:1px}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--mute);margin-top:12px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.finish{width:100%;margin-top:14px;background:var(--acc);color:#fff;border-color:var(--acc);font-weight:700}
+.dlg{position:fixed;inset:0;background:#0008;display:grid;place-items:center;padding:16px;z-index:9}
+.dlg[hidden]{display:none}
+.dlg .card{max-width:440px}
+</style>
+<main id="exam" class="exam" hidden><div class="wrap grid">
+  <section class="qcard" aria-live="polite">
+    <span class="tag" id="qsec"></span><span class="qn" id="qno"></span>
+    <div class="qt" id="qtext"></div>
+    <div id="opts"></div>
+    <div class="ctl">
+      <div class="r"><button id="prev">← Sebelumnya</button><button id="next">Berikutnya →</button></div>
+      <button class="flag" id="flag" aria-pressed="false">Ragu-ragu</button>
+    </div>
+  </section>
+  <aside class="side">
+    <div id="navs"></div>
+    <div class="legend"><span><i style="background:var(--band)"></i>Dijawab</span><span><i style="background:var(--warn)"></i>Ragu-ragu</span><span><i style="border:1px solid var(--line)"></i>Kosong</span></div>
+    <button class="finish" id="finish">Selesai dan lihat nilai</button>
+  </aside>
+</div></main>
+<div class="dlg" id="dlg" hidden><div class="card"><h3>Akhiri ujian?</h3><p id="dlgTxt"></p><div style="display:flex;gap:10px;flex-wrap:wrap"><button id="dlgNo">Kembali ke soal</button><button class="finish" style="width:auto;margin:0" id="dlgYes">Ya, selesai</button></div></div></div>
+
+<style>
+.res{padding:24px 0 56px}
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px;margin:16px 0 24px}
+.big{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
+.big span{color:var(--mute);font-size:14px}
+.big strong{display:block;font:700 clamp(36px,6vw,52px)/1.05 "Red Hat Display",sans-serif;font-variant-numeric:tabular-nums}
+.big.main{background:var(--band);color:#fff;border-color:var(--band)}.big.main span{color:#c4cde6}.big.main strong{color:#fff}
+.bars{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
+.bar{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr) 92px;gap:12px;align-items:center;margin:10px 0;font-size:15px}
+@media(max-width:600px){.bar{grid-template-columns:minmax(0,1fr) 84px}.bar .t{grid-column:1/-1}}
+.track{height:14px;background:var(--line);border-radius:7px;overflow:hidden}.track i{display:block;height:100%;background:var(--acc);border-radius:7px}
+.bar b{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rv{margin-top:24px}
+.rv details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:8px 0}
+.rv summary{cursor:pointer;font-weight:500;min-height:28px}
+.rv li.y{color:var(--ok);font-weight:700}.rv li.n{color:var(--acc)}
+.rv .ex{background:var(--sel);border-radius:10px;padding:10px 12px;font-size:15px}
+.pill{font-size:12px;font-weight:700;border-radius:999px;padding:2px 8px;margin-right:6px;white-space:nowrap}
+.filt{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.filt button[aria-pressed=true]{background:var(--band);color:#fff;border-color:var(--band)}
+</style>
+<main id="res" class="res" hidden><div class="wrap">
+  <h2 style="font-size:clamp(26px,3.4vw,40px)" id="resTitle">Hasil simulasi</h2>
+  <div class="hero" id="hero"></div>
+  <div class="bars" id="bars"></div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px"><button class="go" id="again">Ulangi paket ini</button><button id="home">Pilih paket lain</button></div>
+  <div class="rv"><h2 style="font-size:24px">Pembahasan</h2>
+    <div class="filt" id="filt"></div><div id="review"></div></div>
+</div></main>
+
+<script>
+{
+// [teks, skor]. Soal pengetahuan: benar 5, lainnya 0. TKP/Psikologi: skor 1–5.
+const SEC={TWK:'SKD',TIU:'SKD',TKP:'SKD',ETK:'SKB',ENG:'SKB',NAL:'SKB',PSI:'SKB'};
+const NAME={TWK:'Tes Wawasan Kebangsaan',TIU:'Tes Intelegensia Umum',TKP:'Tes Karakteristik Pribadi',ETK:'Etika & Tridharma PT',ENG:'Literasi Bahasa Inggris',NAL:'Penalaran & Pemecahan Masalah',PSI:'Dimensi Psikologi'};
+const K=(t,e,ok,...w)=>({t,e,o:[[ok,5],...w.map(x=>[x,0])]});
+const G=(t,e,...o)=>({t,e,o,g:1});
+const Q={
+TWK:[
+K('Rumusan Pancasila sebagai dasar negara yang sah tercantum dalam …','Pancasila sebagai dasar negara tercantum dalam Pembukaan UUD 1945 alinea keempat, yang disahkan PPKI pada 18 Agustus 1945.','Pembukaan UUD 1945 alinea keempat','Piagam Jakarta 22 Juni 1945','Pidato Ir. Soekarno 1 Juni 1945','Batang Tubuh UUD 1945 Pasal 1'),
+K('Panitia Sembilan menghasilkan rancangan pembukaan undang-undang dasar yang dikenal sebagai …','Panitia Sembilan merumuskan Piagam Jakarta pada 22 Juni 1945. Rumusan sila pertamanya kemudian diubah dalam sidang PPKI 18 Agustus 1945.','Piagam Jakarta','Dekrit Presiden','Maklumat X','Naskah Proklamasi'),
+K('"Negara Indonesia adalah negara hukum." Ketentuan ini terdapat dalam …','Pasal 1 ayat (3) UUD NRI 1945 (hasil perubahan ketiga) menegaskan Indonesia sebagai negara hukum.','Pasal 1 ayat (3) UUD 1945','Pasal 1 ayat (1) UUD 1945','Pasal 27 ayat (1) UUD 1945','Pasal 28D ayat (1) UUD 1945'),
+K('Hak setiap warga negara untuk mendapat pendidikan dijamin dalam …','Pasal 31 ayat (1) UUD 1945: setiap warga negara berhak mendapat pendidikan.','Pasal 31 ayat (1) UUD 1945','Pasal 32 ayat (1) UUD 1945','Pasal 34 ayat (1) UUD 1945','Pasal 29 ayat (2) UUD 1945'),
+K('Lembaga negara yang berwenang mengubah dan menetapkan Undang-Undang Dasar adalah …','Pasal 3 ayat (1) UUD 1945: MPR berwenang mengubah dan menetapkan UUD.','Majelis Permusyawaratan Rakyat','Dewan Perwakilan Rakyat','Mahkamah Konstitusi','Presiden bersama DPR'),
+K('Semboyan "Bhinneka Tunggal Ika" berasal dari kitab …','Semboyan ini diambil dari Kakawin Sutasoma karya Mpu Tantular pada masa Majapahit.','Sutasoma karya Mpu Tantular','Negarakertagama karya Mpu Prapanca','Arjunawiwaha karya Mpu Kanwa','Pararaton'),
+K('Upaya bela negara sebagai hak sekaligus kewajiban warga negara diatur dalam …','Pasal 27 ayat (3) UUD 1945: setiap warga negara berhak dan wajib ikut serta dalam upaya pembelaan negara.','Pasal 27 ayat (3) UUD 1945','Pasal 30 ayat (2) UUD 1945','Pasal 28 UUD 1945','Pasal 26 ayat (1) UUD 1945'),
+K('Prinsip bahwa bumi, air, dan kekayaan alam dikuasai negara dan dipergunakan untuk sebesar-besar kemakmuran rakyat terdapat dalam …','Pasal 33 ayat (3) UUD 1945.','Pasal 33 ayat (3) UUD 1945','Pasal 33 ayat (1) UUD 1945','Pasal 34 ayat (3) UUD 1945','Pasal 23 ayat (1) UUD 1945'),
+K('Peristiwa Sumpah Pemuda yang menegaskan satu tanah air, satu bangsa, dan menjunjung bahasa persatuan terjadi pada …','Sumpah Pemuda diikrarkan dalam Kongres Pemuda II, 28 Oktober 1928.','28 Oktober 1928, Kongres Pemuda II','20 Mei 1908, berdirinya Budi Utomo','30 April 1926, Kongres Pemuda I','17 Agustus 1945, Proklamasi'),
+K('Seorang mahasiswa memberikan bingkisan bernilai tinggi kepada Anda menjelang penilaian skripsinya. Sikap yang sesuai nilai integritas ASN adalah …','Pemberian yang berkaitan dengan jabatan dan tugas termasuk gratifikasi. Sikap yang tepat adalah menolak dan, bila tidak dapat ditolak, melaporkannya sesuai ketentuan (ke unit pengendali gratifikasi atau KPK).','Menolak dengan sopan dan melaporkan sesuai ketentuan bila tidak dapat ditolak','Menerima karena bukan uang tunai','Menerima lalu membagikannya kepada rekan dosen','Menerima setelah nilai skripsi diumumkan')
+],
+TIU:[
+K('Lanjutkan deret: 2, 6, 12, 20, 30, …','Selisihnya bertambah 2: +4, +6, +8, +10, lalu +12. Jadi 30 + 12 = 42.','42','40','36','44'),
+K('Lanjutkan deret: 3, 5, 9, 17, 33, …','Selisihnya berlipat dua: +2, +4, +8, +16, lalu +32. Jadi 33 + 32 = 65.','65','49','64','66'),
+K('DOSEN : MENGAJAR = PENELITI : …','Hubungannya pelaku dan kegiatan utamanya.','Meneliti','Laboratorium','Jurnal','Data'),
+K('Semua dosen wajib melaksanakan tridharma. Sebagian ASN adalah dosen. Kesimpulan yang tepat …','ASN yang berstatus dosen pasti wajib melaksanakan tridharma, sehingga sebagian ASN wajib melaksanakannya.','Sebagian ASN wajib melaksanakan tridharma','Semua ASN wajib melaksanakan tridharma','Semua yang melaksanakan tridharma adalah ASN','Tidak ada ASN yang wajib melaksanakan tridharma'),
+K('Hasil dari 15% × 240 + 25% × 160 adalah …','15% × 240 = 36 dan 25% × 160 = 40, jumlahnya 76.','76','72','80','68'),
+K('Dosen A dapat menyelesaikan koreksi ujian dalam 6 hari, dosen B dalam 12 hari. Jika bekerja bersama, koreksi selesai dalam …','Laju bersama 1/6 + 1/12 = 3/12 = 1/4 pekerjaan per hari, jadi selesai dalam 4 hari.','4 hari','3 hari','9 hari','5 hari'),
+K('Perbandingan umur ayah dan anak 7 : 2. Selisih umur mereka 25 tahun. Umur anak adalah …','Selisih 5 bagian = 25 tahun, jadi 1 bagian = 5 tahun. Umur anak 2 × 5 = 10 tahun.','10 tahun','14 tahun','12 tahun','8 tahun'),
+K('Lawan kata EKSPLISIT adalah …','Eksplisit berarti gamblang atau tersurat. Lawannya implisit (tersirat).','Implisit','Terperinci','Tegas','Kompleks'),
+K('Padanan kata ELABORASI adalah …','Elaborasi berarti penggarapan secara tekun dan cermat, atau penjabaran yang rinci.','Penjabaran rinci','Ringkasan','Kerja sama','Pengesahan'),
+K('Jika hujan turun, jalan basah. Jalan tidak basah. Kesimpulannya …','Modus tollens: jika p → q dan bukan q, maka bukan p.','Hujan tidak turun','Hujan turun','Jalan kering karena panas','Tidak dapat disimpulkan')
+],
+TKP:[
+G('Seorang mahasiswa mengeluh di luar jam kerja karena nilainya belum keluar di sistem akademik. Anda …','Pelayanan publik: respons cepat dan solutif, tetapi tetap melalui prosedur.',['Mengecek penyebabnya dan memberi kepastian waktu penyelesaian',5],['Meminta mahasiswa menghubungi bagian akademik besok',3],['Menyampaikan bahwa urusan sistem bukan tanggung jawab dosen',1],['Mengunggah nilai saat itu juga tanpa memeriksa ulang',2],['Mencatat keluhannya untuk ditindaklanjuti pada jam kerja',4]),
+G('Rekan sejawat dari prodi lain mengajak membuat proposal riset kolaboratif, padahal beban Anda sedang tinggi. Anda …','Jejaring kerja: membuka kolaborasi sambil mengatur kapasitas secara realistis.',['Menyambut baik dan menyepakati pembagian peran yang sesuai kapasitas',5],['Menolak karena sedang sibuk',1],['Setuju ikut tetapi menyerahkan semua penulisan kepadanya',2],['Meminta waktu untuk mempelajari dulu sebelum memutuskan',4],['Menyarankan dia mengajak dosen lain yang lebih senggang',3]),
+G('Di kelas Anda ada mahasiswa dari berbagai daerah dan agama yang cenderung berkelompok sesuai asal. Anda …','Sosial budaya: membangun interaksi lintas latar secara alami dan terstruktur.',['Menyusun kelompok tugas yang anggotanya beragam latar',5],['Membiarkan saja karena itu pilihan mahasiswa',2],['Menegur mahasiswa yang berkelompok',1],['Mengajak diskusi tentang manfaat bekerja dengan orang berbeda latar',4],['Mengatur tempat duduk secara acak',3]),
+G('Kampus menerapkan aplikasi pembelajaran daring baru yang belum Anda kuasai. Anda …','Teknologi informasi: proaktif mempelajari dan memanfaatkan teknologi.',['Mengikuti pelatihan dan langsung mencobanya di mata kuliah',5],['Tetap memakai cara lama sampai ada kewajiban',1],['Meminta asisten mengoperasikannya untuk Anda',2],['Mempelajari panduan secara mandiri saat sempat',4],['Bertanya kepada rekan yang sudah mahir bila menemui kendala',3]),
+G('Di grup percakapan dosen beredar ajakan yang merendahkan kelompok agama tertentu. Anda …','Anti radikalisme: menolak ujaran kebencian dan meluruskan dengan cara yang tepat.',['Mengingatkan di grup dengan santun dan melaporkan kepada pimpinan bila berlanjut',5],['Diam saja agar tidak terjadi konflik',2],['Keluar dari grup',3],['Ikut menanggapi dengan nada keras',1],['Menghubungi pengirim secara pribadi untuk mengingatkan',4]),
+G('Batas pengumpulan laporan penelitian hibah tinggal dua hari, sementara data belum lengkap dianalisis. Anda …','Profesionalisme: bertanggung jawab, jujur, dan mengelola waktu.',['Menyusun prioritas analisis dan lembur seperlunya agar laporan selesai dengan data yang benar',5],['Meminta perpanjangan waktu tanpa mencoba menyelesaikan',2],['Mengirim laporan seadanya',3],['Melengkapi data dengan perkiraan agar cepat selesai',1],['Membagi tugas analisis kepada anggota tim',4]),
+G('Pimpinan menugaskan Anda menjadi panitia akreditasi, di luar keahlian Anda. Anda …','Pengembangan diri dan loyalitas pada tugas organisasi.',['Menerima dan segera mempelajari instrumen akreditasi',5],['Menerima tetapi bekerja seadanya',2],['Menolak karena bukan keahlian',1],['Menerima dan meminta pendampingan dari yang berpengalaman',4],['Mengusulkan dosen lain yang lebih cocok',3]),
+G('Kritik pedas tentang cara Anda mengajar muncul dalam evaluasi dosen oleh mahasiswa. Anda …','Integritas diri dan semangat perbaikan.',['Menganalisis masukan itu dan memperbaiki metode mengajar',5],['Mencari tahu siapa mahasiswa yang menulis',1],['Mengabaikan karena hanya sebagian mahasiswa',2],['Mendiskusikannya dengan rekan untuk mendapat pandangan lain',4],['Menjelaskan alasan metode Anda di pertemuan berikutnya',3]),
+G('Rapat prodi memutuskan kebijakan yang tidak Anda setujui. Anda …','Kerja sama dan kepatuhan pada keputusan bersama.',['Melaksanakan keputusan sambil menyampaikan masukan lewat mekanisme yang ada',5],['Tidak melaksanakan keputusan itu',1],['Melaksanakan tetapi mengeluh kepada mahasiswa',2],['Melaksanakan sepenuhnya tanpa komentar',4],['Meminta rapat ulang segera',3]),
+G('Seorang tamu dari masyarakat datang ke kampus mencari informasi program pengabdian, padahal Anda sedang bersiap mengajar. Anda …','Pelayanan: tetap memberi jalan keluar tanpa mengorbankan tugas utama.',['Memberi informasi singkat dan mengantarkannya ke unit LPPM',5],['Meminta dia kembali lain hari',2],['Mengabaikan karena harus mengajar',1],['Memberi nomor kontak LPPM',4],['Meminta mahasiswa yang lewat untuk membantu',3])
+],
+ETK:[
+K('Tridharma perguruan tinggi terdiri atas …','Menurut UU 12/2012 tentang Pendidikan Tinggi, tridharma adalah pendidikan, penelitian, dan pengabdian kepada masyarakat.','Pendidikan, penelitian, dan pengabdian kepada masyarakat','Pengajaran, publikasi, dan kepemimpinan','Pendidikan, kewirausahaan, dan penelitian','Pengajaran, pembimbingan, dan pengujian'),
+K('Jenjang jabatan akademik dosen dari terendah ke tertinggi adalah …','Jenjang jabatan akademik dosen: Asisten Ahli, Lektor, Lektor Kepala, Profesor.','Asisten Ahli, Lektor, Lektor Kepala, Profesor','Lektor, Asisten Ahli, Lektor Kepala, Profesor','Asisten Ahli, Lektor Kepala, Lektor, Guru Besar Madya','Tenaga Pengajar, Lektor, Lektor Kepala, Profesor'),
+K('Mengubah hasil pengukuran agar sesuai dengan hipotesis termasuk pelanggaran integritas berupa …','Falsifikasi adalah mengubah atau memanipulasi data. Fabrikasi adalah mengarang data yang tidak pernah ada.','Falsifikasi','Fabrikasi','Plagiarisme','Duplikasi publikasi'),
+K('Menulis ulang gagasan orang lain dengan kata-kata sendiri tanpa menyebut sumbernya tetap tergolong …','Plagiarisme mencakup pengambilan gagasan, bukan hanya kalimat, tanpa atribusi yang memadai.','Plagiarisme','Parafrasa yang sah','Sintesis literatur','Hak kebebasan akademik'),
+K('Anda ditunjuk menguji skripsi mahasiswa yang merupakan keponakan Anda. Tindakan yang paling tepat …','Ada konflik kepentingan. Dosen sebaiknya menyampaikannya dan mengundurkan diri sebagai penguji.','Menyampaikan konflik kepentingan dan meminta diganti','Tetap menguji dengan objektif tanpa memberi tahu siapa pun','Memberi nilai sedikit lebih rendah agar tidak dianggap pilih kasih','Meminta mahasiswa itu menunda sidang'),
+K('Kebebasan yang dijamin UU Pendidikan Tinggi bagi sivitas akademika meliputi …','Pasal 8 UU 12/2012 menyebut kebebasan akademik, kebebasan mimbar akademik, dan otonomi keilmuan.','Kebebasan akademik, kebebasan mimbar akademik, dan otonomi keilmuan','Kebebasan berpolitik praktis di kampus','Kebebasan menentukan besaran UKT','Kebebasan memilih tidak melaksanakan penelitian'),
+K('Kegiatan yang paling tepat digolongkan sebagai pengabdian kepada masyarakat adalah …','Pengabdian kepada masyarakat memanfaatkan ilmu dan teknologi untuk memajukan kesejahteraan masyarakat, misalnya menerapkan hasil riset untuk UMKM.','Menerapkan hasil penelitian untuk membantu UMKM desa meningkatkan produksinya','Mengajar mata kuliah tambahan di semester pendek','Menerbitkan artikel di jurnal internasional','Mengikuti seminar sebagai peserta'),
+K('Mencantumkan nama pejabat sebagai penulis artikel padahal ia tidak berkontribusi termasuk praktik …','Gift authorship (kepengarangan hadiah) melanggar etika kepengarangan karena penulis harus berkontribusi substansial.','Gift authorship','Ghost writing','Self-citation','Open access')
+],
+ENG:[
+K('The results of the study ___ consistent with previous findings.','The subject is "results" (plural), so the verb is "are".','are','is','was','has been'),
+K('Neither the students nor the lecturer ___ aware of the schedule change.','With "neither … nor", the verb agrees with the nearer subject, "the lecturer" (singular).','was','were','are','have been'),
+K('Had the data been collected earlier, the analysis ___ by now.','Third conditional with inversion: "Had … been …, … would have been …".','would have been finished','will be finished','would finish','has been finished'),
+K('The committee will scrutinize every proposal. "Scrutinize" means …','To scrutinize is to examine closely and carefully.','examine carefully','reject quickly','approve formally','summarize briefly'),
+K('The new policy aims to mitigate the impact of budget cuts. "Mitigate" means …','To mitigate is to make something less severe.','reduce the severity of','increase','ignore','measure'),
+K('Despite ___ limited funding, the team completed the project on time.','"Despite" is followed by a noun phrase: "despite the limited funding".','the','of','although','because'),
+K('Peer review lets experts check a manuscript before publication. It does not guarantee that a study is correct, but it filters out many errors and pushes authors to explain their methods clearly.\n\nWhat is the main idea of the passage?','The passage says peer review improves quality by catching errors and clarifying methods, even though it is not a guarantee.','Peer review improves research quality but is not a guarantee of correctness','Peer review guarantees that published studies are correct','Experts should not review manuscripts','Authors dislike explaining their methods'),
+K('(Same passage) According to the text, peer review encourages authors to …','The text says it "pushes authors to explain their methods clearly".','explain their methods clearly','publish faster','avoid experts','collect more data')
+],
+NAL:[
+K('Empat dosen (Ani, Budi, Citra, Dedi) masing-masing mengajar satu hari, Senin–Kamis. Budi mengajar sehari setelah Ani. Citra tidak mengajar hari Senin atau Kamis. Dedi mengajar hari Kamis. Siapa yang mengajar hari Selasa?','Dedi Kamis. Citra Selasa atau Rabu. Jika Citra Selasa, hari tersisa Senin dan Rabu tidak berurutan, jadi Ani–Budi tidak mungkin. Maka Citra Rabu, Ani Senin, Budi Selasa.','Budi','Ani','Citra','Dedi'),
+K('Laboratorium punya 30 komputer. Tiga kelas berjumlah 35, 28, dan 42 mahasiswa, dan tiap kelas hanya boleh praktik bersama kelasnya sendiri. Jumlah sesi minimum agar semua mahasiswa praktik adalah …','35 butuh 2 sesi, 28 butuh 1 sesi, 42 butuh 2 sesi. Total 5 sesi.','5 sesi','4 sesi','6 sesi','3 sesi'),
+K('Dana hibah prodi naik dari Rp40 juta menjadi Rp52 juta. Persentase kenaikannya adalah …','(52 − 40) / 40 = 12/40 = 30%.','30%','12%','23%','25%'),
+K('Rata-rata nilai 5 mahasiswa adalah 78. Satu mahasiswa baru dengan nilai 90 ditambahkan. Rata-rata baru adalah …','Jumlah awal 5 × 78 = 390. (390 + 90) / 6 = 80.','80','84','79','82'),
+K('Tiga proposal dinilai dengan bobot kualitas 60% dan anggaran 40%. A: kualitas 80, anggaran 70. B: kualitas 75, anggaran 85. C: kualitas 90, anggaran 55. Proposal dengan skor tertinggi adalah …','A = 48 + 28 = 76. B = 45 + 34 = 79. C = 54 + 22 = 76. B tertinggi.','B','A','C','A dan C sama tinggi'),
+K('"Mahasiswa yang hadir minimal 80% memiliki nilai lebih tinggi. Jadi kehadiran menyebabkan nilai tinggi." Kelemahan utama argumen ini adalah …','Hubungan (korelasi) belum tentu sebab-akibat. Bisa ada faktor lain, misalnya motivasi, yang memengaruhi kehadiran dan nilai sekaligus.','Mengabaikan faktor lain seperti motivasi yang memengaruhi keduanya','Jumlah mahasiswanya tidak disebut','Batas 80% terlalu tinggi','Nilai tidak penting bagi mahasiswa'),
+K('Semua prodi berakreditasi Unggul memiliki kerja sama internasional. Prodi X tidak memiliki kerja sama internasional. Kesimpulan yang tepat …','Modus tollens: jika Unggul maka punya kerja sama. X tidak punya, maka X bukan Unggul.','Prodi X tidak berakreditasi Unggul','Prodi X berakreditasi Baik Sekali','Prodi X akan segera berakreditasi Unggul','Tidak dapat disimpulkan'),
+K('Jadwal ujian bentrok: ruang A dipakai dua kelas pada jam yang sama, sementara ruang B kosong tetapi kapasitasnya hanya cukup untuk kelas yang lebih kecil. Langkah pemecahan yang paling efisien adalah …','Pindahkan kelas yang lebih kecil ke ruang B yang muat untuknya. Kedua ujian tetap berjalan sesuai jadwal.','Memindahkan kelas yang lebih kecil ke ruang B','Menunda kedua ujian','Menggabungkan kedua kelas di ruang A','Memindahkan kelas yang lebih besar ke ruang B')
+],
+PSI:[
+G('Ketika beban kerja menumpuk dan tenggat berdekatan, Anda biasanya …','Ketahanan terhadap tekanan: tetap tenang dan terorganisasi.',['Membuat daftar prioritas dan mengerjakannya satu per satu',5],['Mengerjakan yang paling mudah dulu agar terasa ada kemajuan',3],['Merasa cemas dan sulit memulai',1],['Meminta bantuan rekan untuk bagian yang bisa dibagi',4],['Menunda sampai mendekati tenggat',2]),
+G('Rencana kuliah lapangan batal mendadak karena cuaca. Anda …','Adaptabilitas: cepat menyesuaikan rencana.',['Segera menyiapkan kegiatan pengganti yang tetap mencapai tujuan belajar',5],['Membatalkan pertemuan hari itu',2],['Kesal dan menyalahkan panitia',1],['Menjadwalkan ulang sambil memberi tugas mandiri',4],['Mengganti dengan kuliah biasa di kelas',3]),
+G('Dalam tim penelitian, seorang anggota sering terlambat menyelesaikan bagiannya. Anda …','Kerja sama dan komunikasi asertif.',['Membicarakan kendalanya secara langsung dan menyepakati tenggat baru',5],['Mengambil alih tugasnya diam-diam',2],['Melaporkannya kepada ketua tanpa bicara dulu',3],['Membiarkan saja',1],['Menawarkan bantuan pada bagian yang sulit',4]),
+G('Anda menerima penolakan artikel dari jurnal bereputasi. Anda …','Stabilitas emosi dan orientasi belajar.',['Mempelajari komentar reviewer, memperbaiki naskah, dan mengirim ke jurnal lain yang sesuai',5],['Berhenti mencoba jurnal bereputasi',1],['Mengirim ulang ke jurnal lain tanpa perubahan',2],['Mendiskusikan komentar reviewer dengan kolega',4],['Menunggu beberapa bulan sebelum memikirkannya lagi',3]),
+G('Anda diminta mengajar mata kuliah baru yang materinya belum Anda kuasai sepenuhnya. Anda …','Kemauan belajar dan tanggung jawab.',['Menerima dan menyiapkan materi secara mendalam sebelum semester dimulai',5],['Menolak karena bukan bidang Anda',1],['Menerima lalu mengandalkan bahan dari dosen sebelumnya apa adanya',2],['Menerima dan meminta bimbingan dosen senior bidang itu',4],['Menerima dengan syarat diberi waktu persiapan tambahan',3]),
+G('Pendapat Anda dibantah keras oleh rekan dalam rapat. Anda …','Pengendalian diri dan keterbukaan.',['Mendengarkan argumennya lalu menanggapi dengan data secara tenang',5],['Membalas dengan nada yang sama',1],['Diam dan tidak lagi berpendapat',2],['Mengusulkan agar dibahas lebih lanjut setelah rapat',4],['Menerima pendapatnya agar rapat cepat selesai',3]),
+G('Tidak ada yang mengawasi saat Anda mengisi laporan beban kerja dosen. Anda …','Integritas: jujur tanpa pengawasan.',['Mengisi sesuai kegiatan yang benar-benar dilakukan dan bisa dibuktikan',5],['Menambahkan sedikit kegiatan agar kuota terpenuhi',1],['Menyalin isian semester lalu',2],['Mengisi seadanya karena tidak ada yang memeriksa',1],['Mengisi dengan benar meski kuota belum terpenuhi lalu merencanakan kegiatan tambahan',4]),
+G('Menghadapi mahasiswa bimbingan yang kehilangan motivasi menyelesaikan skripsi, Anda …','Empati dan orientasi pada pengembangan orang lain.',['Mengajaknya bicara untuk memahami kendalanya lalu menyusun target kecil bersama',5],['Memberi tenggat tegas dan ancaman sanksi',2],['Membiarkan karena itu tanggung jawab mahasiswa',1],['Merujuknya ke layanan konseling kampus bila perlu',4],['Menambah frekuensi bimbingan tanpa membahas kendalanya',3])
+]};
+const MODES=[
+{id:'full',n:'Paket lengkap',d:'SKD + SKB, semua subtes',secs:Object.keys(SEC)},
+{id:'skd',n:'SKD saja',d:'TWK, TIU, TKP',secs:['TWK','TIU','TKP']},
+{id:'skb',n:'SKB saja',d:'Etika & Tridharma, Inggris, Penalaran, Psikologi',secs:['ETK','ENG','NAL','PSI']}];
+const $=id=>document.getElementById(id);
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let mode=MODES[0],items=[],cur=0,left=0,timer=null,filter='all';
+const L='ABCDE';
+$('modes').innerHTML=MODES.map(m=>{const n=m.secs.reduce((s,k)=>s+Q[k].length,0);return `<button class="mode" data-m="${m.id}" aria-pressed="${m===mode}"><h3>${m.n}</h3><p>${m.d}</p><b>${n} soal · ${n} menit</b></button>`}).join('');
+$('modes').onclick=e=>{const b=e.target.closest('.mode');if(!b)return;mode=MODES.find(m=>m.id===b.dataset.m);document.querySelectorAll('.mode').forEach(x=>x.setAttribute('aria-pressed',x===b))};
+const show=v=>{['lobby','exam','res'].forEach(x=>$(x).hidden=x!==v);$('clock').hidden=v!=='exam';scrollTo(0,0)};
+function start(){
+  items=mode.secs.flatMap(s=>Q[s].map(q=>({...q,s,o:shuf(q.o),ans:null,flag:false})));
+  cur=0;left=items.length*60;clearInterval(timer);timer=setInterval(tick,1000);tick(true);show('exam');render();
+}
+function tick(first){if(!first)left--;const m=Math.max(left,0);$('time').textContent=`${String(m/60|0).padStart(2,'0')}:${String(m%60).padStart(2,'0')}`;$('clock').classList.toggle('low',m<=300);if(left<=0)end()}
+function render(){
+  const it=items[cur];
+  $('qsec').textContent=`${SEC[it.s]} · ${NAME[it.s]}`;$('qno').textContent=`Soal ${cur+1} dari ${items.length}`;
+  $('qtext').textContent=it.t;
+  $('opts').innerHTML=it.o.map((o,i)=>`<button class="opt" data-i="${i}" aria-pressed="${it.ans===i}"><span class="k">${L[i]}</span><span>${esc(o[0])}</span></button>`).join('');
+  $('flag').setAttribute('aria-pressed',it.flag);$('prev').disabled=cur===0;$('next').textContent=cur===items.length-1?'Ke soal 1 →':'Berikutnya →';
+  const groups={};items.forEach((x,i)=>(groups[x.s]??=[]).push(i));
+  $('navs').innerHTML=Object.entries(groups).map(([s,ix])=>`<h3>${NAME[s]}</h3><div class="nums">${ix.map(i=>`<button data-q="${i}" class="${items[i].flag?'f':items[i].ans!=null?'a':''}${i===cur?' c':''}" aria-label="Soal ${i+1}">${i+1}</button>`).join('')}</div>`).join('');
+}
+function pick(i){items[cur].ans=items[cur].ans===i?null:i;render()}
+const go=n=>{cur=(n+items.length)%items.length;render();if(innerWidth<820)$('qsec').scrollIntoView({block:'start'})};
+$('opts').onclick=e=>{const b=e.target.closest('.opt');if(b)pick(+b.dataset.i)};
+$('navs').onclick=e=>{const b=e.target.closest('[data-q]');if(b)go(+b.dataset.q)};
+$('prev').onclick=()=>go(cur-1);$('next').onclick=()=>go(cur+1);
+$('flag').onclick=()=>{items[cur].flag=!items[cur].flag;render()};
+$('finish').onclick=()=>{const k=items.filter(x=>x.ans==null).length,f=items.filter(x=>x.flag).length;$('dlgTxt').textContent=`${k} soal belum dijawab dan ${f} soal ditandai ragu-ragu. Setelah selesai, jawaban tidak bisa diubah.`;$('dlg').hidden=false;$('dlgNo').focus()};
+$('dlgNo').onclick=()=>$('dlg').hidden=true;$('dlgYes').onclick=()=>{$('dlg').hidden=true;end()};
+document.addEventListener('keydown',e=>{if($('exam').hidden||!$('dlg').hidden||e.altKey||e.ctrlKey||e.metaKey)return;const k=e.key.toUpperCase();let i='12345'.indexOf(k);if(i<0)i=L.indexOf(k);if(i>=0&&k.length===1&&i<items[cur].o.length){pick(i);return}if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft'&&cur>0)go(cur-1)});
+$('start').onclick=start;$('again').onclick=start;$('home').onclick=()=>show('lobby');
+function end(){
+  clearInterval(timer);
+  const sc={};items.forEach(x=>{const r=sc[x.s]??={got:0,max:0,ok:0,n:0};r.max+=5;r.n++;if(x.ans!=null){r.got+=x.o[x.ans][1];if(x.o[x.ans][1]===5)r.ok++}});
+  const part=p=>{const ks=Object.keys(sc).filter(k=>SEC[k]===p);if(!ks.length)return null;const g=ks.reduce((s,k)=>s+sc[k].got,0),m=ks.reduce((s,k)=>s+sc[k].max,0);return{g,m,p:g/m*100}};
+  const skd=part('SKD'),skb=part('SKB');
+  const fin=skd&&skb?skd.p*.4+skb.p*.6:(skd||skb).p;
+  const f1=n=>n.toFixed(1).replace('.',',');
+  $('resTitle').textContent=`Hasil simulasi: ${mode.n}`;
+  $('hero').innerHTML=`<div class="big main"><span>${skd&&skb?'Nilai integrasi (40% SKD + 60% SKB)':'Persentase skor'}</span><strong>${f1(fin)}</strong></div>`+
+   [['SKD',skd],['SKB',skb]].filter(x=>x[1]).map(([n,x])=>`<div class="big"><span>${n}: ${x.g} dari ${x.m} poin</span><strong>${f1(x.p)}%</strong></div>`).join('');
+  $('bars').innerHTML='<h3 style="font-size:18px">Skor per subtes</h3>'+Object.entries(sc).map(([k,r])=>`<div class="bar"><span class="t">${NAME[k]}</span><div class="track"><i style="width:${r.got/r.max*100}%"></i></div><b>${r.got}/${r.max}</b></div>`).join('')+'<p class="note">TKP dan Dimensi Psikologi dinilai 1–5 per soal. Subtes lain: benar 5, salah 0.</p>';
+  const fs=[['all','Semua'],['wrong','Belum maksimal'],...Object.keys(sc).map(k=>[k,NAME[k]])];
+  $('filt').innerHTML=fs.map(([v,n])=>`<button data-f="${v}" aria-pressed="${v===filter}">${n}</button>`).join('');
+  renderReview();show('res');
+}
+function renderReview(){
+  $('review').innerHTML=items.map((x,i)=>{
+    const got=x.ans==null?0:x.o[x.ans][1];
+    if(filter==='wrong'&&got===5)return'';if(filter!=='all'&&filter!=='wrong'&&filter!==x.s)return'';
+    const st=x.ans==null?'Kosong':got===5?'Maksimal':x.g?`Skor ${got}`:'Salah';
+    const col=got===5?'var(--ok)':x.ans==null?'var(--mute)':'var(--acc)';
+    return `<details><summary><span class="pill" style="background:${col};color:#fff">${st}</span>${i+1}. ${esc(x.t.split('\n')[0].slice(0,110))}${x.t.length>110?'…':''}</summary>
+    <p style="white-space:pre-line">${esc(x.t)}</p><ol type="A">${x.o.map((o,j)=>`<li class="${o[1]===5?'y':j===x.ans?'n':''}">${esc(o[0])}${x.g?` <span class="note">(skor ${o[1]})</span>`:''}${j===x.ans?' ← jawaban Anda':''}</li>`).join('')}</ol>
+    <div class="ex">${esc(x.e)}</div></details>`}).join('')||'<p class="note">Tidak ada soal pada filter ini.</p>';
+}
+$('filt').onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;filter=b.dataset.f;document.querySelectorAll('#filt button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderReview()};
+}
+</script>
+</body>
+</html>
