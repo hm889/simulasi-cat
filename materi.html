@@ -711,5 +711,31 @@ let tm;$('q').addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(searc
 route();prog();
 }
 </script>
+<!-- Statistik pengunjung (footer) -->
+<style>
+.stat-foot{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:13px;color:var(--mute)}
+.stat-foot b{color:var(--ink);font-variant-numeric:tabular-nums}
+footer.auto-foot{border-top:1px solid var(--line);padding:24px 0 40px;font-size:14px;color:var(--mute);margin-top:32px}
+</style>
+<script>
+(function(){
+  var API='https://countapi.mileshilliard.com/api/v1/';
+  var K={kunjungan:'hm889-simcat-pengunjung',mulai:'hm889-simcat-mulai',selesai:'hm889-simcat-selesai'};
+  var foot=document.querySelector('footer');
+  if(!foot){foot=document.createElement('footer');foot.className='auto-foot';foot.innerHTML='<div class="wrap"></div>';document.body.appendChild(foot)}
+  var tgt=foot.querySelector('.wrap')||foot;
+  var box=document.createElement('div');box.className='stat-foot';
+  box.innerHTML='<span><b id="stKunjungan">…</b> pengunjung</span><span><b id="stMulai">…</b> simulasi dikerjakan</span><span><b id="stSelesai">…</b> simulasi selesai</span>';
+  tgt.appendChild(box);
+  function tampil(id,v){var el=document.getElementById(id);if(el)el.textContent=Number(v||0).toLocaleString('id-ID')}
+  function panggil(a,k,id){return fetch(API+a+'/'+k).then(function(r){return r.ok?r.json():{value:0}}).then(function(d){tampil(id,d.value)}).catch(function(){tampil(id,0)})}
+  var sudah=false;try{sudah=sessionStorage.getItem('simcatVisit')}catch(e){}
+  if(!sudah){try{sessionStorage.setItem('simcatVisit','1')}catch(e){}panggil('hit',K.kunjungan,'stKunjungan')}else panggil('get',K.kunjungan,'stKunjungan');
+  panggil('get',K.mulai,'stMulai');panggil('get',K.selesai,'stSelesai');
+  ['start','again'].forEach(function(id){var b=document.getElementById(id);if(b)b.addEventListener('click',function(){panggil('hit',K.mulai,'stMulai')})});
+  var res=document.getElementById('res');
+  if(res)new MutationObserver(function(){if(!res.hidden)panggil('hit',K.selesai,'stSelesai')}).observe(res,{attributes:true,attributeFilter:['hidden']});
+})();
+</script>
 </body>
 </html>
