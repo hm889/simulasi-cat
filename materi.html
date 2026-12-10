@@ -4,21 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Materi SKD dan SKB Dosen</title>
-<meta name="claude:search" content="Halaman belajar untuk seleksi pengadaan khusus PNS dosen: esensi, materi pokok, contoh soal dengan pembahasan, dan strategi untuk SKD (TWK, TIU, TKP) dan SKB (etika dan tridharma, bahasa Inggris, penalaran, dimensi psikologi). Pembaca berpindah antarsubtes lewat tab, membuka contoh soal untuk melihat jawaban, dan mencentang materi yang sudah dikuasai. Bergaya buku ringkasan ujian dengan pita biru tua.">
+<meta name="claude:search" content="Buku belajar lengkap untuk seleksi pengadaan khusus PNS dosen: esensi dan penjelasan rinci setiap materi pokok SKD (TWK, TIU, TKP) dan SKB (etika dan tridharma, bahasa Inggris, penalaran, dimensi psikologi), dengan pasal, rumus, tabel, contoh soal, dan strategi. Pembaca berpindah antarsubtes lewat tab, membuka penjelasan per topik, mencari kata kunci, dan mencentang materi yang sudah dikuasai. Bergaya buku ringkasan ujian dengan pita biru tua.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: guru yang sabar, ringkas dan jelas. IDEA: buku ringkasan ujian dengan pembatas berwarna per subtes. PICTURE: peta bobot nilai 40/60 + tab subtes.
-   COLOUR: oxford blue, panel putih, magenta untuk penekanan. TYPE: Red Hat Display + Red Hat Text. LAYOUT: satu kolom bacaan, tab lengket, kartu materi. */
-:root{color-scheme:light dark;--bg:light-dark(#eef1f7,#070f26);--panel:light-dark(#fff,#0f1a3a);--ink:light-dark(#0e1530,#e8ecf8);--mute:light-dark(#5a6482,#9aa6c8);--line:light-dark(#d7dcea,#24315a);--band:#0b1f4b;--acc:#e0115f;--ok:light-dark(#0b7a4b,#4fd19a);--sel:light-dark(#e6ecfb,#1b2b5c)}
+/* VOICE: guru yang sabar, ringkas tapi tuntas. IDEA: buku ringkasan ujian dengan pembatas per subtes. PICTURE: pita bobot 40/60 + tab subtes + bab yang bisa dibuka.
+   COLOUR: oxford blue, panel putih, magenta untuk penekanan. TYPE: Red Hat Display + Red Hat Text. LAYOUT: satu kolom bacaan, tab, kartu bab. */
+:root{color-scheme:light dark;--bg:light-dark(#eef1f7,#070f26);--panel:light-dark(#fff,#0f1a3a);--ink:light-dark(#0e1530,#e8ecf8);--mute:light-dark(#5a6482,#9aa6c8);--line:light-dark(#d7dcea,#24315a);--band:#0b1f4b;--acc:#e0115f;--ok:light-dark(#0b7a4b,#4fd19a);--sel:light-dark(#e6ecfb,#1b2b5c);--hl:light-dark(#fff1a8,#5a4b00)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.12;text-wrap:balance;margin:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.15;text-wrap:balance;margin:0}
 a{color:inherit}.wrap{max-width:980px;margin:0 auto;padding:0 max(4vw,16px)}
 button{font:inherit;cursor:pointer;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:0 14px}
-button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-html{scroll-padding-top:80px}
+button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -27,7 +26,7 @@ html{scroll-padding-top:80px}
 <style>
 .top{background:var(--band);color:#fff;padding:30px 0 34px}
 .top h1{font-size:clamp(28px,4vw,44px)}
-.top p{color:#c4cde6;margin:10px 0 0;max-width:62ch}
+.top p{color:#c4cde6;margin:10px 0 0;max-width:64ch}
 .top .cta{display:inline-flex;align-items:center;margin-top:18px;background:var(--acc);color:#fff;text-decoration:none;font-weight:700;border-radius:10px;padding:10px 18px;min-height:44px}
 .weight{display:grid;grid-template-columns:2fr 3fr;gap:6px;margin-top:24px;max-width:720px}
 .weight div{border-radius:12px;padding:14px 16px;background:#ffffff14}
@@ -37,8 +36,8 @@ html{scroll-padding-top:80px}
 @media(max-width:520px){.weight{grid-template-columns:1fr}}
 </style>
 <header class="top"><div class="wrap">
-  <h1>Materi SKD dan SKB untuk seleksi PNS dosen</h1>
-  <p>Pelajari apa yang diukur setiap subtes, materi pokoknya, contoh soal, dan cara mengerjakannya. Bobot SKB lebih besar, jadi bagian SKB perlu porsi belajar yang lebih besar juga.</p>
+  <h1>Materi lengkap SKD dan SKB untuk seleksi PNS dosen</h1>
+  <p>Setiap subtes berisi esensi, penjelasan rinci tiap materi pokok, contoh soal, dan strategi. Buka satu bab, pelajari, lalu centang kalau sudah dikuasai. Bobot SKB lebih besar, jadi beri porsi belajar lebih untuk SKB.</p>
   <div class="weight" aria-label="Bobot nilai akhir">
     <div><b>40%</b><span>SKD: TWK, TIU, TKP</span></div>
     <div><b>60%</b><span>SKB: Etika & Tridharma, Bahasa Inggris, Penalaran, Psikologi</span></div>
@@ -48,15 +47,20 @@ html{scroll-padding-top:80px}
 
 <style>
 .tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-.tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:10px;scrollbar-width:thin}
+.tabs .row{display:flex;gap:6px;overflow-x:auto;padding-block:10px;scrollbar-width:thin}
 .tabs a{flex:none;text-decoration:none;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:500;white-space:nowrap;min-height:40px;display:flex;align-items:center;gap:6px}
 .tabs a[aria-current=true]{background:var(--band);color:#fff;border-color:var(--band)}
 .tabs a i{font-style:normal;font-size:11px;font-weight:700;color:var(--mute)}
 .tabs a[aria-current=true] i{color:#c4cde6}
-.prog{font-size:13px;color:var(--mute);padding:0 0 8px}
+.tools{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding-bottom:10px;font-size:13px;color:var(--mute)}
+.tools input[type=search]{flex:1 1 220px;min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:0 12px;font:inherit;font-size:16px}
+.tools button{min-height:40px;font-size:14px}
 @media(max-width:900px){.tabs{position:static}}
 </style>
-<nav class="tabs" aria-label="Subtes"><div class="wrap" id="tabs"></div><div class="wrap prog" id="prog"></div></nav>
+<nav class="tabs" aria-label="Subtes"><div class="wrap">
+  <div class="row" id="tabs"></div>
+  <div class="tools"><input type="search" id="q" placeholder="Cari materi, misal: Pasal 33, silogisme, gerund" aria-label="Cari materi"><button id="openAll">Buka semua bab</button><span id="prog"></span></div>
+</div></nav>
 
 <style>
 main{padding:24px 0 60px}
@@ -66,25 +70,40 @@ main{padding:24px 0 60px}
 .pill{background:var(--band);color:#fff;border-radius:999px;padding:3px 12px;font-size:13px;font-weight:700}
 :root[data-theme=dark] .pill{background:#2a3f7a}
 .ess{background:var(--panel);border:1px solid var(--line);border-left:6px solid var(--acc);border-radius:14px;padding:16px 20px;font-size:17px}
-.ess strong{display:block;font:700 13px "Red Hat Text";color:var(--acc);margin-bottom:4px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-top:16px}
-.card h3{font-size:20px;margin-bottom:10px}
-.topics{list-style:none;padding:0;margin:0;display:grid;gap:8px}
-.topics li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start;padding:10px 0;border-bottom:1px solid var(--line)}
-.topics li:last-child{border-bottom:0}
-.topics input{width:22px;height:22px;margin:3px 0 0;accent-color:var(--band)}
-.topics b{display:block}.topics span{color:var(--mute);font-size:15px}
-.ex details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:10px 0;background:var(--bg)}
+.ess strong{display:block;font:700 13px "Red Hat Text",system-ui,sans-serif;color:var(--acc);margin-bottom:4px}
+.blk{margin-top:22px}.blk>h3{font-size:22px;margin-bottom:10px}
+.ch{background:var(--panel);border:1px solid var(--line);border-radius:14px;margin:10px 0;overflow:hidden}
+.ch>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:30px minmax(0,1fr) 24px;gap:10px;align-items:center;padding:14px 16px;min-height:56px}
+.ch>summary::-webkit-details-marker{display:none}
+.ch>summary .no{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--sel);font-weight:700;font-size:14px}
+.ch.done>summary .no{background:var(--ok);color:#fff}
+.ch>summary h4{font-size:18px}.ch>summary small{display:block;color:var(--mute);font-size:14px;font-family:"Red Hat Text",system-ui,sans-serif}
+.ch>summary::after{content:"+";font:700 22px "Red Hat Display",system-ui,sans-serif;color:var(--mute);text-align:center}
+.ch[open]>summary::after{content:"–"}
+.ch .body{padding:0 20px 18px 20px;border-top:1px solid var(--line)}
+.body p{margin:12px 0}.body ul,.body ol{margin:8px 0;padding-left:22px}.body li{margin:4px 0}
+.body h5{font:700 16px "Red Hat Display",system-ui,sans-serif;margin:18px 0 6px;color:var(--band)}
+:root[data-theme=dark] .body h5{color:#9db3ff}
+.key{background:var(--sel);border-radius:10px;padding:10px 14px;margin:12px 0}
+.key b:first-child{color:var(--acc)}
+.f{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:8px 0;overflow-x:auto;white-space:pre}
+.tw{overflow-x:auto;margin:10px 0}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl th,.tbl td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl th{font-size:13px;color:var(--mute);font-weight:700;background:var(--bg)}
+.mark{display:flex;gap:10px;align-items:center;margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);font-size:15px}
+.mark input{width:22px;height:22px;accent-color:var(--ok)}
+.ex details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:10px 0;background:var(--panel)}
 .ex summary{cursor:pointer;font-weight:500;white-space:pre-line}
 .ex .ans{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--sel);font-size:15px}
 .ex .ans b{color:var(--ok)}
-.tips{margin:0;padding-left:20px}.tips li{margin:6px 0}
-.tbl{width:100%;border-collapse:collapse;font-size:15px}
-.tbl th,.tbl td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
-.tbl th{font-size:13px;color:var(--mute);font-weight:700}
-.note{font-size:13px;color:var(--mute);margin-top:12px}
-.pager{display:flex;justify-content:space-between;gap:10px;margin-top:24px;flex-wrap:wrap}
-@media(max-width:600px){.tbl{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:2px 0}.stack td:first-child{font-weight:700}}
+.tips{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 20px 14px 38px;margin:0}.tips li{margin:6px 0}
+mark{background:var(--hl);color:inherit;border-radius:3px}
+.empty{color:var(--mute);padding:20px 0}
+.note{font-size:14px;color:var(--mute)}
+.pager{display:flex;justify-content:space-between;gap:10px;margin-top:26px;flex-wrap:wrap}
+.pager a{text-decoration:none;border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:10px 16px;font-weight:500}
+@media(max-width:600px){.tbl{font-size:13px}.body{padding:0 14px 14px}.ch>summary{padding:12px}}
 </style>
 <main><div class="wrap" id="body"></div></main>
 
@@ -92,115 +111,601 @@ main{padding:24px 0 60px}
 footer{border-top:1px solid var(--line);padding:24px 0 40px;font-size:14px;color:var(--mute)}
 </style>
 <footer><div class="wrap">
-  Disusun dari materi yang disebut dalam Pengumuman Seleksi Pengadaan Khusus PNS Dosen dari PPPK Dosen (9 Desember 2026). Kisi-kisi resmi yang lebih rinci belum diterbitkan panitia, jadi halaman ini adalah panduan belajar, bukan kisi-kisi resmi. Pantau osdm.kemdiktisaintek.go.id/pengadaan untuk informasi terbaru.
+  Disusun dari materi yang disebut dalam Pengumuman Seleksi Pengadaan Khusus PNS Dosen dari PPPK Dosen (9 Desember 2026) dan materi standar SKD. Kisi-kisi resmi yang lebih rinci belum diterbitkan panitia, jadi halaman ini adalah panduan belajar, bukan kisi-kisi resmi. Rujukan regulasi diringkas dengan kata-kata sendiri; untuk bunyi lengkap, baca naskah resminya. Pantau osdm.kemdiktisaintek.go.id/pengadaan.
 </div></footer>
 
 <script>
 {
+const T=(h,...r)=>`<div class="tw"><table class="tbl"><thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${r.map(c=>`<tr>${c.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 const S=[
+/* ======================= TWK ======================= */
 {id:'twk',g:'SKD',n:'TWK',t:'Tes Wawasan Kebangsaan',
- e:'Mengukur pemahaman dan sikap Anda terhadap dasar negara, konstitusi, dan nilai kebangsaan, termasuk integritas sebagai aparatur. Soalnya ada yang berupa hafalan pasal dan sejarah, ada juga kasus yang menguji sikap.',
- m:[['Pancasila','Sejarah perumusan (BPUPKI 29 Mei–1 Juni 1945, Piagam Jakarta 22 Juni 1945, pengesahan PPKI 18 Agustus 1945), nilai tiap sila, Pancasila sebagai dasar negara dan ideologi terbuka.'],
-    ['UUD NRI 1945','Pembukaan (4 alinea) dan pasal-pasal kunci: Pasal 1 (bentuk negara, kedaulatan, negara hukum), 27–28J (hak dan kewajiban, HAM), 29 (agama), 30 (pertahanan), 31 (pendidikan), 33–34 (perekonomian, kesejahteraan sosial).'],
-    ['NKRI dan lembaga negara','Bentuk negara kesatuan, wilayah, otonomi daerah, serta kewenangan MPR, DPR, DPD, Presiden, MA, MK, KY, dan BPK.'],
-    ['Bhinneka Tunggal Ika','Asal semboyan (Kakawin Sutasoma, Mpu Tantular), keberagaman, toleransi, dan cara merawat persatuan.'],
-    ['Nasionalisme dan sejarah','Budi Utomo 1908, Sumpah Pemuda 28 Oktober 1928, Proklamasi 17 Agustus 1945, dan makna peristiwa itu bagi persatuan.'],
-    ['Integritas','Kejujuran, gratifikasi, konflik kepentingan, korupsi, dan sikap aparatur saat menghadapi godaan.'],
-    ['Bela negara','Pasal 27 ayat (3) dan 30 UUD 1945. Bentuk bela negara nonmiliter dalam profesi, misalnya bagi dosen.'],
-    ['Bahasa negara','Bahasa Indonesia sebagai bahasa persatuan dan bahasa negara (Pasal 36 UUD 1945), serta penggunaannya dalam kedinasan.']],
+ e:'Mengukur penguasaan dan sikap Anda terhadap empat pilar kebangsaan (Pancasila, UUD 1945, NKRI, Bhinneka Tunggal Ika), nasionalisme, integritas, bela negara, dan bahasa negara. Sebagian soal berupa hafalan (pasal, tanggal, tokoh), sebagian berupa kasus yang menguji sikap.',
+ m:[
+ ['Pancasila: sejarah, kedudukan, dan nilai','BPUPKI, Piagam Jakarta, PPKI, fungsi Pancasila, nilai tiap sila',`
+<h5>Kronologi perumusan</h5>
+${T(['Waktu','Peristiwa','Inti'],
+['1 Maret 1945','Pembentukan BPUPKI diumumkan','Badan Penyelidik Usaha-usaha Persiapan Kemerdekaan, diketuai dr. K.R.T. Radjiman Wedyodiningrat.'],
+['29 Mei – 1 Juni 1945','Sidang I BPUPKI','Membahas dasar negara. Usulan dari Mohammad Yamin (29 Mei), Soepomo (31 Mei), dan Soekarno (1 Juni). Soekarno memperkenalkan nama "Pancasila", sehingga 1 Juni diperingati sebagai Hari Lahir Pancasila.'],
+['22 Juni 1945','Panitia Sembilan menyusun Piagam Jakarta','Rancangan pembukaan UUD. Sila pertama masih memuat "dengan kewajiban menjalankan syariat Islam bagi pemeluk-pemeluknya".'],
+['10 – 17 Juli 1945','Sidang II BPUPKI','Membahas rancangan UUD, bentuk negara, dan wilayah.'],
+['7 Agustus 1945','Pembentukan PPKI','Panitia Persiapan Kemerdekaan Indonesia, diketuai Soekarno dengan wakil Mohammad Hatta.'],
+['18 Agustus 1945','Sidang PPKI','Mengesahkan UUD 1945 (termasuk Pembukaan yang memuat Pancasila), memilih Presiden dan Wakil Presiden. Sila pertama diubah menjadi "Ketuhanan Yang Maha Esa" demi persatuan.'])}
+<div class="key"><b>Kunci:</b> Rumusan Pancasila yang sah adalah yang tercantum dalam Pembukaan UUD 1945 alinea keempat, disahkan 18 Agustus 1945.</div>
+<h5>Kedudukan dan fungsi Pancasila</h5>
+<ul><li><b>Dasar negara:</b> landasan penyelenggaraan negara.</li>
+<li><b>Sumber segala sumber hukum negara:</b> semua peraturan tidak boleh bertentangan dengan Pancasila (ditegaskan dalam UU 12/2011 tentang Pembentukan Peraturan Perundang-undangan).</li>
+<li><b>Ideologi negara:</b> ideologi terbuka, artinya nilai dasarnya tetap tetapi penjabarannya bisa menyesuaikan zaman. Ada tiga tingkatan nilai: <i>nilai dasar</i> (sila-sila, tetap), <i>nilai instrumental</i> (UUD, UU, kebijakan), dan <i>nilai praksis</i> (perilaku sehari-hari).</li>
+<li><b>Pandangan hidup bangsa</b> dan <b>perjanjian luhur</b> para pendiri bangsa.</li></ul>
+<h5>Nilai tiap sila dan contoh perilaku</h5>
+${T(['Sila','Nilai pokok','Contoh perilaku dosen/ASN'],
+['1. Ketuhanan Yang Maha Esa','Religius, toleransi beragama, kebebasan beribadah','Menghormati mahasiswa yang beribadah, tidak menjadwalkan ujian yang mengganggu hari raya tanpa alternatif.'],
+['2. Kemanusiaan yang adil dan beradab','Persamaan derajat, HAM, tenggang rasa','Menilai mahasiswa tanpa membedakan suku, agama, atau status sosial.'],
+['3. Persatuan Indonesia','Cinta tanah air, mengutamakan kepentingan bangsa','Menolak ujaran yang memecah belah, bangga memakai produk dalam negeri.'],
+['4. Kerakyatan yang dipimpin oleh hikmat kebijaksanaan dalam permusyawaratan/perwakilan','Musyawarah untuk mufakat, menghormati keputusan bersama','Menerima hasil rapat prodi meski berbeda pendapat, menyampaikan masukan lewat forum resmi.'],
+['5. Keadilan sosial bagi seluruh rakyat Indonesia','Adil, gotong royong, tidak boros, menghargai hasil karya orang lain','Membagi beban kerja tim secara adil, tidak mengklaim karya orang lain.'])}
+<div class="key"><b>Lambang sila</b> (pada perisai Garuda): 1 bintang, 2 rantai, 3 pohon beringin, 4 kepala banteng, 5 padi dan kapas.</div>`],
+ ['UUD NRI 1945: pembukaan, amandemen, pasal kunci','Makna 4 alinea, 4 kali perubahan, tabel pasal penting',`
+<h5>Makna Pembukaan UUD 1945</h5>
+${T(['Alinea','Isi pokok'],
+['Pertama','Kemerdekaan adalah hak segala bangsa; penjajahan harus dihapuskan karena tidak sesuai perikemanusiaan dan perikeadilan.'],
+['Kedua','Perjuangan pergerakan kemerdekaan telah sampai ke depan pintu gerbang negara Indonesia yang merdeka, bersatu, berdaulat, adil, dan makmur.'],
+['Ketiga','Pernyataan kemerdekaan atas berkat rahmat Allah Yang Maha Kuasa dan keinginan luhur bangsa.'],
+['Keempat','Tujuan negara (melindungi segenap bangsa dan tumpah darah, memajukan kesejahteraan umum, mencerdaskan kehidupan bangsa, ikut melaksanakan ketertiban dunia), bentuk negara republik berkedaulatan rakyat, dan dasar negara Pancasila.'])}
+<div class="key"><b>Ingat:</b> Pembukaan tidak ikut diubah dalam amandemen. Tujuan negara ada di alinea keempat.</div>
+<h5>Amandemen</h5>
+<p>UUD 1945 diubah empat kali oleh MPR: 1999 (I), 2000 (II), 2001 (III), dan 2002 (IV). Kesepakatan dasarnya: tidak mengubah Pembukaan, tetap NKRI, mempertegas sistem presidensial, dan memasukkan hal normatif dari Penjelasan ke pasal-pasal.</p>
+<h5>Pasal kunci yang sering keluar</h5>
+${T(['Pasal','Isi ringkas'],
+['1 (1)','Negara kesatuan yang berbentuk republik'],['1 (2)','Kedaulatan di tangan rakyat, dilaksanakan menurut UUD'],['1 (3)','Indonesia adalah negara hukum'],
+['3','MPR berwenang mengubah dan menetapkan UUD, melantik Presiden/Wapres, dan dapat memberhentikan mereka menurut UUD'],
+['4 (1)','Presiden memegang kekuasaan pemerintahan'],['6A','Presiden dan Wapres dipilih langsung oleh rakyat dalam satu pasangan'],['7','Masa jabatan 5 tahun, dapat dipilih kembali untuk satu kali masa jabatan yang sama'],
+['18, 18A, 18B','Pemerintahan daerah, otonomi, pengakuan daerah khusus/istimewa dan masyarakat hukum adat'],
+['20 (1)','DPR memegang kekuasaan membentuk undang-undang'],['22D','Kewenangan DPD terkait otonomi daerah dan hubungan pusat–daerah'],['22E','Pemilu luber dan jurdil setiap lima tahun'],
+['23','APBN ditetapkan setiap tahun dengan undang-undang'],['23E','BPK memeriksa pengelolaan dan tanggung jawab keuangan negara'],
+['24','Kekuasaan kehakiman oleh MA dan MK'],['24B','Komisi Yudisial'],['24C','Wewenang Mahkamah Konstitusi'],
+['26','Warga negara dan penduduk'],['27 (1)','Persamaan kedudukan di dalam hukum dan pemerintahan'],['27 (2)','Hak atas pekerjaan dan penghidupan yang layak'],['27 (3)','Hak dan kewajiban ikut serta dalam upaya pembelaan negara'],
+['28','Kemerdekaan berserikat, berkumpul, dan mengeluarkan pikiran'],['28A – 28I','Hak asasi manusia (hidup, berkeluarga, pendidikan, informasi, beragama, dsb.)'],['28J','Kewajiban menghormati HAM orang lain; pembatasan HAM hanya dengan undang-undang'],
+['29','Negara berdasar Ketuhanan Yang Maha Esa; menjamin kemerdekaan beragama dan beribadah'],
+['30','Pertahanan dan keamanan: sistem pertahanan dan keamanan rakyat semesta, TNI dan Polri sebagai kekuatan utama'],
+['31','Hak atas pendidikan; wajib belajar pendidikan dasar dibiayai pemerintah; anggaran pendidikan sekurang-kurangnya 20% APBN dan APBD (ayat 4)'],
+['32','Memajukan kebudayaan nasional; menghormati bahasa daerah'],
+['33','Perekonomian sebagai usaha bersama berdasar asas kekeluargaan (1); cabang produksi penting dikuasai negara (2); bumi, air, dan kekayaan alam dikuasai negara untuk sebesar-besar kemakmuran rakyat (3)'],
+['34','Fakir miskin dan anak terlantar dipelihara negara; jaminan sosial; fasilitas kesehatan dan pelayanan umum'],
+['35, 36, 36A, 36B','Bendera Sang Merah Putih; bahasa negara Bahasa Indonesia; lambang Garuda Pancasila dengan semboyan Bhinneka Tunggal Ika; lagu kebangsaan Indonesia Raya'],
+['37 (5)','Bentuk NKRI tidak dapat dilakukan perubahan'])}
+<div class="key"><b>Jembatan keledai:</b> 27 bela negara · 29 agama · 30 pertahanan · 31 pendidikan · 33 ekonomi · 34 sosial · 35–36B simbol negara.</div>`],
+ ['NKRI dan lembaga negara','Wewenang MPR, DPR, DPD, Presiden, MA, MK, KY, BPK; otonomi daerah',`
+<p>Indonesia adalah negara kesatuan berbentuk republik dengan sistem pemerintahan presidensial. Kekuasaan dibagi ke lembaga-lembaga negara yang saling mengawasi (checks and balances).</p>
+${T(['Lembaga','Wewenang utama'],
+['MPR','Mengubah dan menetapkan UUD; melantik Presiden/Wapres; memberhentikan Presiden/Wapres atas usul DPR setelah putusan MK.'],
+['DPR','Fungsi legislasi (membentuk UU bersama Presiden), anggaran (menetapkan APBN bersama Presiden), dan pengawasan. Punya hak interpelasi, angket, dan menyatakan pendapat.'],
+['DPD','Mengajukan dan ikut membahas RUU yang berkaitan dengan otonomi daerah, hubungan pusat–daerah, sumber daya alam, dan perimbangan keuangan; mengawasi pelaksanaannya.'],
+['Presiden','Kepala negara dan kepala pemerintahan; mengajukan RUU; menetapkan PP; panglima tertinggi AD, AL, AU; memberi grasi dan rehabilitasi (dengan pertimbangan MA), amnesti dan abolisi (dengan pertimbangan DPR).'],
+['MA','Mengadili tingkat kasasi; menguji peraturan di bawah UU terhadap UU.'],
+['MK','Menguji UU terhadap UUD; memutus sengketa kewenangan lembaga negara; memutus pembubaran partai politik; memutus perselisihan hasil pemilu; memutus pendapat DPR soal dugaan pelanggaran Presiden/Wapres.'],
+['KY','Mengusulkan pengangkatan hakim agung; menjaga kehormatan, keluhuran martabat, dan perilaku hakim.'],
+['BPK','Memeriksa pengelolaan dan tanggung jawab keuangan negara; hasil pemeriksaan diserahkan ke DPR, DPD, DPRD.'])}
+<div class="key"><b>Pembeda yang sering menjebak:</b> uji UU terhadap UUD = MK. Uji peraturan di bawah UU terhadap UU = MA.</div>
+<h5>Asas pemerintahan daerah</h5>
+<ul><li><b>Desentralisasi:</b> penyerahan urusan pemerintahan dari pusat kepada daerah otonom.</li>
+<li><b>Dekonsentrasi:</b> pelimpahan sebagian urusan pusat kepada gubernur sebagai wakil pemerintah pusat atau instansi vertikal.</li>
+<li><b>Tugas pembantuan:</b> penugasan dari pusat kepada daerah (atau provinsi kepada kabupaten/kota) untuk melaksanakan sebagian urusan, disertai pembiayaannya.</li></ul>
+<h5>Wawasan Nusantara</h5>
+<p>Cara pandang bangsa Indonesia tentang diri dan lingkungannya yang mengutamakan persatuan wilayah. Tonggaknya adalah <b>Deklarasi Djuanda, 13 Desember 1957</b>, yang menyatakan laut di antara pulau-pulau Indonesia sebagai satu kesatuan wilayah, kemudian diakui dunia lewat UNCLOS 1982.</p>`],
+ ['Bhinneka Tunggal Ika dan keberagaman','Asal semboyan, makna, toleransi, moderasi',`
+<p>Semboyan <b>Bhinneka Tunggal Ika</b> diambil dari <b>Kakawin Sutasoma</b> karya <b>Mpu Tantular</b> pada masa Majapahit (abad ke-14). Lengkapnya "Bhinneka tunggal ika tan hana dharma mangrwa", artinya berbeda-beda tetapi tetap satu, tidak ada kebenaran yang mendua. Semboyan ini tertulis pada pita yang dicengkeram Garuda Pancasila (Pasal 36A UUD 1945).</p>
+<h5>Prinsip yang diuji</h5>
+<ul><li><b>Toleransi:</b> menghormati perbedaan agama, suku, budaya, dan pendapat tanpa harus menyamakannya.</li>
+<li><b>Inklusif:</b> tidak menganggap kelompok sendiri paling benar, tidak diskriminatif.</li>
+<li><b>Musyawarah:</b> perbedaan diselesaikan lewat dialog, bukan paksaan atau kekerasan.</li>
+<li><b>Kepentingan bersama di atas kepentingan golongan.</b></li></ul>
+<div class="key"><b>Pola soal kasus:</b> pilihan terbaik biasanya merangkul semua pihak (misalnya menyusun kegiatan yang melibatkan mahasiswa dari berbagai latar), bukan memisahkan, menegur dengan keras, atau membiarkan.</div>`],
+ ['Nasionalisme dan sejarah pergerakan','Tonggak sejarah 1908 sampai reformasi',`
+${T(['Tahun','Peristiwa','Makna'],
+['20 Mei 1908','Berdirinya Budi Utomo','Organisasi modern pertama; diperingati sebagai Hari Kebangkitan Nasional.'],
+['1912','Indische Partij (Tiga Serangkai: Douwes Dekker, Tjipto Mangoenkoesoemo, Ki Hajar Dewantara)','Partai politik pertama yang terang-terangan menuntut kemerdekaan.'],
+['1925','Manifesto Politik Perhimpunan Indonesia (di Belanda)','Menegaskan persatuan, kemandirian, dan cita-cita Indonesia merdeka.'],
+['30 April – 2 Mei 1926','Kongres Pemuda I','Upaya awal menyatukan organisasi pemuda kedaerahan.'],
+['27 – 28 Oktober 1928','Kongres Pemuda II, Sumpah Pemuda','Satu tanah air, satu bangsa, menjunjung bahasa persatuan Indonesia. Lagu Indonesia Raya karya W.R. Supratman pertama kali diperdengarkan.'],
+['16 Agustus 1945','Peristiwa Rengasdengklok','Golongan muda membawa Soekarno–Hatta agar segera memproklamasikan kemerdekaan.'],
+['17 Agustus 1945','Proklamasi Kemerdekaan','Dibacakan di Jalan Pegangsaan Timur 56, Jakarta.'],
+['5 Juli 1959','Dekrit Presiden','Kembali ke UUD 1945, membubarkan Konstituante.'],
+['1998','Reformasi','Berujung pada amandemen UUD 1945 1999–2002, demokratisasi, dan otonomi daerah.'])}
+<h5>Nasionalisme yang diharapkan dari ASN</h5>
+<p>Nasionalisme bukan sekadar hafal sejarah, melainkan sikap: mengutamakan kepentingan bangsa, bangga pada produk dan budaya sendiri, menolak paham yang memecah belah, dan bekerja sebaik-baiknya untuk kemajuan bangsa. Bagi dosen, wujudnya antara lain riset yang menjawab masalah lokal dan mendidik mahasiswa berkarakter kebangsaan.</p>`],
+ ['Integritas dan antikorupsi','Gratifikasi, konflik kepentingan, 9 nilai antikorupsi',`
+<p><b>Integritas</b> adalah keselarasan antara nilai, ucapan, dan tindakan: jujur dan konsisten meskipun tidak diawasi.</p>
+<h5>Gratifikasi</h5>
+<p>Gratifikasi adalah pemberian dalam arti luas (uang, barang, diskon, komisi, tiket, fasilitas, dan sebagainya). Gratifikasi kepada pegawai negeri dianggap suap apabila berhubungan dengan jabatan dan berlawanan dengan kewajiban atau tugasnya (UU Tipikor, Pasal 12B). Ketentuan itu tidak berlaku jika penerima melaporkannya kepada KPK paling lambat <b>30 hari kerja</b> sejak diterima (Pasal 12C).</p>
+<div class="key"><b>Sikap ideal:</b> tolak sejak awal. Kalau tidak bisa ditolak (misalnya dikirim ke rumah), laporkan ke unit pengendali gratifikasi instansi atau KPK.</div>
+<h5>Konflik kepentingan</h5>
+<p>Situasi ketika kepentingan pribadi (keluarga, bisnis, pertemanan) berpotensi memengaruhi keputusan jabatan. Contoh: menguji skripsi kerabat, menilai proposal pasangan, memilih vendor milik saudara. Penanganannya: <b>ungkapkan</b> dan <b>mundur</b> dari keputusan tersebut.</p>
+<h5>Sembilan nilai antikorupsi (KPK)</h5>
+<p>Jujur, peduli, mandiri, disiplin, tanggung jawab, kerja keras, sederhana, berani, dan adil.</p>`],
+ ['Bela negara','Dasar hukum, lima nilai dasar, bentuk bela negara bagi dosen',`
+<p>Dasar konstitusionalnya Pasal 27 ayat (3) dan Pasal 30 ayat (1) UUD 1945: setiap warga negara berhak dan wajib ikut serta dalam upaya pembelaan negara serta usaha pertahanan dan keamanan negara.</p>
+<h5>Lima nilai dasar bela negara</h5>
+<ol><li>Cinta tanah air</li><li>Sadar berbangsa dan bernegara</li><li>Setia kepada Pancasila sebagai ideologi negara</li><li>Rela berkorban untuk bangsa dan negara</li><li>Kemampuan awal bela negara (sehat jasmani dan rohani, disiplin, ulet)</li></ol>
+<h5>Bela negara nonmiliter bagi dosen</h5>
+<ul><li>Mendidik mahasiswa dengan sungguh-sungguh dan menanamkan wawasan kebangsaan.</li>
+<li>Meneliti dan berinovasi untuk kemandirian bangsa.</li>
+<li>Melawan hoaks, radikalisme, dan korupsi di lingkungan kampus.</li>
+<li>Taat hukum dan menjaga nama baik institusi serta negara.</li></ul>`],
+ ['Bahasa negara','Pasal 36, UU 24/2009, penggunaan dalam kedinasan, EYD',`
+<ul><li><b>Pasal 36 UUD 1945:</b> Bahasa negara ialah Bahasa Indonesia.</li>
+<li><b>Sumpah Pemuda 1928:</b> ikrar ketiga menjunjung bahasa persatuan, bahasa Indonesia.</li>
+<li><b>UU 24/2009</b> tentang Bendera, Bahasa, dan Lambang Negara, serta Lagu Kebangsaan: Bahasa Indonesia wajib digunakan dalam dokumen resmi negara, pidato resmi pejabat, komunikasi resmi di lingkungan pemerintahan, sebagai bahasa pengantar pendidikan nasional, serta dalam karya ilmiah dan publikasi di Indonesia. Bahasa daerah dan bahasa asing tetap boleh dipakai sesuai kebutuhan (misalnya untuk tujuan keilmuan).</li>
+<li><b>Ejaan:</b> pedoman yang berlaku adalah EYD edisi V (2022), menggantikan PUEBI.</li></ul>
+<h5>Kedudukan bahasa</h5>
+${T(['Sebagai bahasa nasional (sejak 1928)','Sebagai bahasa negara (sejak 18 Agustus 1945)'],
+['Lambang kebanggaan dan identitas nasional; alat pemersatu; alat komunikasi antardaerah dan antarbudaya','Bahasa resmi kenegaraan; bahasa pengantar pendidikan; bahasa resmi dalam pembangunan, ilmu pengetahuan, dan teknologi'])}`]
+ ],
  x:[['Pasal UUD 1945 yang menyatakan "Negara Indonesia adalah negara hukum" adalah …','Pasal 1 ayat (3). Ayat (1) tentang negara kesatuan berbentuk republik, ayat (2) tentang kedaulatan rakyat.'],
-    ['Rekan dosen menawarkan "uang terima kasih" dari vendor pengadaan alat laboratorium kepada Anda. Sikap Anda …','Menolak, lalu melaporkan bila pemberian tidak dapat ditolak. Ini gratifikasi yang terkait jabatan, dan menerimanya bertentangan dengan integritas.']],
- s:['Hafalkan pasal kunci dengan kata kunci: 1 negara, 27 bela negara, 29 agama, 31 pendidikan, 33 ekonomi, 36 bahasa.','Untuk soal kasus, pilih jawaban yang paling sesuai aturan dan kepentingan umum, bukan yang paling nyaman.','Hati-hati dengan pilihan yang hampir benar: perhatikan angka ayat dan tanggal.']},
+    ['Lembaga yang berwenang menguji undang-undang terhadap UUD adalah …','Mahkamah Konstitusi (Pasal 24C). Mahkamah Agung menguji peraturan di bawah undang-undang terhadap undang-undang.'],
+    ['Rekan dosen menawarkan "uang terima kasih" dari vendor pengadaan alat laboratorium kepada Anda. Sikap Anda …','Menolak, lalu melaporkan bila pemberian tidak dapat ditolak. Ini gratifikasi yang terkait jabatan.']],
+ s:['Hafalkan tabel pasal kunci dan kronologi sejarah. Soal hafalan cepat dikerjakan sehingga waktu bisa dipakai untuk TIU.','Untuk soal kasus, pilih jawaban yang paling sesuai aturan dan kepentingan umum.','Waspadai pilihan yang hampir benar: nomor ayat, tanggal, dan nama lembaga sering ditukar.']},
+/* ======================= TIU ======================= */
 {id:'tiu',g:'SKD',n:'TIU',t:'Tes Intelegensia Umum',
- e:'Mengukur kemampuan berpikir: memahami bahasa, menghitung, dan melihat pola. Soal TIU tidak menguji hafalan. Yang diuji adalah kecepatan dan ketelitian berpikir.',
- m:[['Verbal: sinonim, antonim, analogi','Hubungan makna kata. Analogi biasanya berupa hubungan pelaku–kegiatan, alat–fungsi, bagian–keseluruhan, atau sebab–akibat.'],
-    ['Verbal: silogisme','Menarik kesimpulan dari dua premis. Kenali pola "semua", "sebagian", dan "tidak ada", serta modus ponens dan modus tollens.'],
-    ['Verbal: analitis','Soal susunan posisi, jadwal, atau urutan. Buat tabel atau sketsa dari syarat-syaratnya.'],
-    ['Numerik: berhitung dan deret','Operasi pecahan, persen, akar, dan pangkat. Deret bisa berupa selisih tetap, selisih bertingkat, kelipatan, atau dua deret selang-seling.'],
-    ['Numerik: soal cerita dan perbandingan','Perbandingan, rata-rata, kecepatan, pekerjaan bersama, untung–rugi, dan perbandingan kuantitatif x dan y.'],
-    ['Figural','Analogi gambar, ketidaksamaan, dan serial gambar: perhatikan rotasi, pencerminan, penambahan atau pengurangan unsur, serta pola warna.']],
- x:[['Deret: 4, 7, 12, 19, 28, …','39. Selisihnya 3, 5, 7, 9, lalu 11 (bilangan ganjil berurutan).'],
-    ['Semua peneliti teliti. Sebagian dosen adalah peneliti. Maka …','Sebagian dosen teliti. Kesimpulan "semua dosen teliti" salah karena hanya sebagian dosen yang peneliti.'],
-    ['Pekerjaan A selesai 10 hari, B 15 hari. Bersama-sama, selesai dalam …','6 hari. 1/10 + 1/15 = 3/30 + 2/30 = 5/30 = 1/6.']],
- s:['Lewati soal yang lama dan kembali di akhir. Satu soal TIU tidak layak dibayar dengan tiga soal lain.','Untuk perhitungan, coba substitusi pilihan jawaban. Sering lebih cepat daripada menyelesaikan dari nol.','Latih pola deret umum sampai refleks: selisih, rasio, kuadrat, dan selang-seling.']},
+ e:'Mengukur kemampuan berpikir: verbal (bahasa dan logika), numerik (hitungan dan pola angka), dan figural (pola gambar). Tidak ada hafalan pasal; yang diuji kecepatan dan ketelitian. Kuasai rumus dan pola berikut sampai refleks.',
+ m:[
+ ['Verbal: sinonim, antonim, dan analogi','Kosakata yang sering muncul dan jenis hubungan analogi',`
+<h5>Kosakata yang sering muncul</h5>
+${T(['Kata','Sinonim / arti','Antonim'],
+['Eksplisit','Tersurat, gamblang','Implisit (tersirat)'],['Absolut','Mutlak','Relatif, nisbi'],['Statis','Tetap, tidak bergerak','Dinamis'],['Homogen','Sejenis','Heterogen'],
+['Deduktif','Dari umum ke khusus','Induktif (khusus ke umum)'],['Konkret','Nyata','Abstrak'],['Sporadis','Jarang, tidak tentu','Kerap, rutin'],['Prematur','Belum waktunya','Matang'],
+['Kredibel','Dapat dipercaya','Meragukan'],['Ambigu','Bermakna ganda','Jelas, lugas'],['Konklusi','Kesimpulan','Premis'],['Elaborasi','Penjabaran rinci','Ringkasan'],
+['Prolog','Pendahuluan','Epilog'],['Efisien','Hemat, berdaya guna','Boros'],['Konvergen','Memusat','Divergen (menyebar)'],['Ekspor','Kirim ke luar negeri','Impor'],
+['Kontradiksi','Pertentangan','Kesesuaian'],['Signifikan','Berarti, penting','Remeh'],['Spekulasi','Dugaan','Kepastian'],['Valid','Sahih','Tidak sah'])}
+<h5>Jenis hubungan analogi</h5>
+${T(['Hubungan','Contoh'],
+['Pelaku : kegiatan','Dosen : mengajar = Peneliti : meneliti'],['Alat : fungsi','Termometer : suhu = Barometer : tekanan udara'],['Bagian : keseluruhan','Bab : buku = Pasal : undang-undang'],
+['Sebab : akibat','Hujan : banjir = Lalai : kecelakaan'],['Bahan : produk','Kapas : benang = Tanah liat : gerabah'],['Profesi : tempat','Dosen : kampus = Hakim : pengadilan'],['Tingkatan','Asisten Ahli : Lektor = Lektor Kepala : Profesor'],['Sinonim/antonim','Besar : kecil = Tinggi : rendah'])}
+<div class="key"><b>Teknik:</b> buat kalimat penghubung untuk pasangan soal ("dosen <i>bertugas</i> mengajar"), lalu uji kalimat yang sama ke setiap pilihan. Hanya satu yang pas dengan urutan yang sama.</div>`],
+ ['Verbal: silogisme dan logika','Pola semua/sebagian/tidak ada, implikasi, negasi, ekuivalensi',`
+<h5>Pola silogisme kategoris</h5>
+${T(['Premis 1','Premis 2','Kesimpulan sah'],
+['Semua A adalah B','Semua C adalah A','Semua C adalah B'],['Semua A adalah B','Sebagian C adalah A','Sebagian C adalah B'],['Tidak ada A yang B','Semua C adalah A','Tidak ada C yang B'],
+['Semua A adalah B','Tidak ada C yang B','Tidak ada C yang A'],['Sebagian A adalah B','Sebagian C adalah A','Tidak dapat disimpulkan'])}
+<div class="key"><b>Aturan praktis:</b> jika kedua premis "sebagian", tidak ada kesimpulan pasti. Jika salah satu premis negatif, kesimpulan pasti negatif. Jika salah satu "sebagian", kesimpulan paling jauh "sebagian".</div>
+<h5>Logika implikasi (jika–maka)</h5>
+<div class="f">Modus ponens     : p → q, p     ⇒ q
+Modus tollens    : p → q, ~q    ⇒ ~p
+Silogisme        : p → q, q → r ⇒ p → r
+Ekuivalensi      : p → q  ≡  ~q → ~p  ≡  ~p ∨ q</div>
+<p><b>Kesalahan umum (tidak sah):</b> dari p → q dan q, menyimpulkan p (menegaskan konsekuen); dari p → q dan ~p, menyimpulkan ~q (menyangkal anteseden).</p>
+<h5>Negasi (ingkaran)</h5>
+${T(['Pernyataan','Negasinya'],
+['Semua A adalah B','Ada (beberapa) A yang bukan B'],['Ada A yang B','Semua A bukan B / tidak ada A yang B'],['p dan q','~p atau ~q'],['p atau q','~p dan ~q'],['Jika p maka q','p dan ~q'])}`],
+ ['Verbal: penalaran analitis','Soal posisi, urutan, dan jadwal',`
+<p>Soal analitis memberi beberapa syarat (siapa duduk di mana, siapa mengajar hari apa) lalu menanyakan kemungkinan yang pasti benar, mungkin benar, atau pasti salah.</p>
+<h5>Langkah kerja</h5>
+<ol><li>Tulis syarat dengan simbol singkat: <code>B = A+1</code>, <code>C ≠ Sen</code>, <code>D = Kam</code>.</li>
+<li>Mulai dari syarat yang <b>paling pasti</b> (posisi tetap), lalu syarat yang membatasi.</li>
+<li>Buat tabel atau garis urutan, isi kemungkinan. Coret yang bertentangan.</li>
+<li>Jika masih ada beberapa kemungkinan, cek pertanyaannya: "pasti benar" berarti benar di <i>semua</i> kemungkinan; "mungkin benar" cukup di salah satu.</li></ol>
+<div class="key"><b>Contoh singkat:</b> A, B, C, D mengajar Senin–Kamis. D Kamis. C bukan Senin. B tepat sehari setelah A. Kalau C Selasa, sisa Senin dan Rabu tidak berurutan, jadi C harus Rabu, A Senin, B Selasa.</div>`],
+ ['Numerik: hitung cepat, persen, pecahan','Pecahan persen hafalan, trik perkalian, akar dan pangkat',`
+<h5>Pecahan–persen yang wajib hafal</h5>
+${T(['Pecahan','Persen','Pecahan','Persen'],
+['1/2','50%','1/8','12,5%'],['1/3','33⅓%','3/8','37,5%'],['2/3','66⅔%','5/8','62,5%'],['1/4','25%','7/8','87,5%'],['1/5','20%','1/6','16⅔%'],['1/20','5%','1/12','8⅓%'])}
+<h5>Trik hitung</h5>
+<ul><li><b>Persen dari bilangan:</b> 15% × 240 = 10% (24) + 5% (12) = 36.</li>
+<li><b>Bolak-balik persen:</b> 16% dari 25 = 25% dari 16 = 4.</li>
+<li><b>Kali 5:</b> kalikan 10 lalu bagi 2 (48 × 5 = 480 : 2 = 240). <b>Kali 25:</b> kali 100 bagi 4.</li>
+<li><b>Kuadrat berakhiran 5:</b> 35² → 3 × 4 = 12, tempel 25 → 1225.</li>
+<li><b>Selisih kuadrat:</b> a² − b² = (a + b)(a − b). Contoh 53² − 47² = 100 × 6 = 600.</li>
+<li><b>Desimal:</b> 0,25 × 0,4 = 0,1 (hitung 25 × 4 = 100, lalu geser tiga angka desimal).</li></ul>
+<h5>Kuadrat dan pangkat penting</h5>
+<p>11² = 121, 12² = 144, 13² = 169, 14² = 196, 15² = 225, 16² = 256, 17² = 289, 18² = 324, 19² = 361, 25² = 625. 2¹⁰ = 1024. 3⁵ = 243. a⁰ = 1, aᵐ × aⁿ = aᵐ⁺ⁿ, (aᵐ)ⁿ = aᵐⁿ.</p>
+<div class="key"><b>Strategi pilihan ganda:</b> lihat digit terakhir atau perkiraan kasar untuk mencoret pilihan, sering tanpa menghitung penuh.</div>`],
+ ['Numerik: deret angka','Pola aritmetika, geometri, bertingkat, selang-seling, khusus',`
+<h5>Pola deret yang paling sering</h5>
+${T(['Pola','Contoh','Berikutnya'],
+['Selisih tetap (aritmetika)','3, 7, 11, 15, …','19 (+4)'],['Rasio tetap (geometri)','2, 6, 18, 54, …','162 (×3)'],['Selisih bertingkat','2, 6, 12, 20, 30, …','42 (selisih +4, +6, +8, +10, +12)'],
+['Selisih berlipat','3, 5, 9, 17, 33, …','65 (selisih 2, 4, 8, 16, 32)'],['Selang-seling dua deret','1, 10, 3, 20, 5, 30, …','7 (deret ganjil 1,3,5,7 dan deret 10,20,30)'],
+['Kuadrat / kubik','1, 4, 9, 16, 25, …','36 (n²)'],['Kombinasi operasi','2, 5, 11, 23, 47, …','95 (×2 lalu +1)'],['Bilangan prima','2, 3, 5, 7, 11, …','13'],['Fibonacci','1, 1, 2, 3, 5, 8, …','13 (jumlah dua sebelumnya)'])}
+<div class="f">Aritmetika: Un = a + (n − 1)b      Sn = n/2 × (2a + (n − 1)b)
+Geometri  : Un = a × rⁿ⁻¹          Sn = a(rⁿ − 1)/(r − 1)</div>
+<div class="key"><b>Urutan pengecekan:</b> (1) selisih, (2) selisih dari selisih, (3) rasio, (4) pisahkan posisi ganjil–genap, (5) kuadrat/prima/Fibonacci.</div>`],
+ ['Numerik: soal cerita','Perbandingan, rata-rata, kecepatan, pekerjaan, untung–rugi, diskon',`
+<h5>Perbandingan</h5>
+<ul><li><b>Senilai:</b> makin banyak barang, makin mahal. a₁/b₁ = a₂/b₂.</li>
+<li><b>Berbalik nilai:</b> makin banyak pekerja, makin cepat. a₁ × b₁ = a₂ × b₂ (6 orang × 10 hari = 60 orang-hari, maka 12 orang selesai 5 hari).</li>
+<li><b>Selisih bagian:</b> umur 7 : 2 berselisih 25 → 5 bagian = 25 → 1 bagian = 5.</li></ul>
+<h5>Rata-rata</h5>
+<div class="f">Rata-rata = jumlah data / banyak data
+Rata-rata gabungan = (n₁·x̄₁ + n₂·x̄₂) / (n₁ + n₂)</div>
+<h5>Kecepatan</h5>
+<div class="f">Jarak = kecepatan × waktu
+Berpapasan : t = jarak / (v₁ + v₂)
+Menyusul   : t = selisih jarak awal / (v₂ − v₁)
+Kecepatan rata-rata pergi–pulang = 2·v₁·v₂ / (v₁ + v₂)</div>
+<h5>Pekerjaan bersama</h5>
+<div class="f">1/T = 1/a + 1/b      (a, b = waktu masing-masing)
+Contoh: 6 hari dan 12 hari → 1/6 + 1/12 = 1/4 → 4 hari</div>
+<h5>Untung, rugi, diskon</h5>
+<div class="f">% untung = untung / harga beli × 100%
+Diskon bertingkat 20% lalu 10%: 0,8 × 0,9 = 0,72 → total diskon 28% (bukan 30%)
+Naik 10% lalu turun 10% → 1,1 × 0,9 = 0,99 → turun 1%</div>
+<h5>Perbandingan kuantitatif (P dan Q)</h5>
+<p>Hitung P dan Q, lalu pilih P > Q, P < Q, P = Q, atau tidak dapat ditentukan. Pilih "tidak dapat ditentukan" bila hubungannya berubah tergantung nilai variabel (misalnya x bisa positif atau negatif).</p>`],
+ ['Figural: analogi, ketidaksamaan, serial gambar','Aturan perubahan bentuk yang perlu dicek',`
+<p>Soal figural tidak bisa dihafal, tetapi polanya terbatas. Periksa perubahan satu per satu, dari yang paling mudah dilihat:</p>
+${T(['Aspek','Yang diperiksa'],
+['Rotasi','Searah atau berlawanan jarum jam, berapa derajat tiap langkah (45°, 90°, 180°).'],['Pencerminan','Cermin vertikal atau horizontal; perhatikan posisi titik atau arsiran.'],
+['Jumlah unsur','Bertambah atau berkurang satu tiap langkah (garis, titik, sisi bangun).'],['Posisi','Unsur bergerak berpindah sudut atau sisi secara teratur.'],
+['Arsiran / warna','Berganti hitam–putih, atau bergeser dari satu bagian ke bagian lain.'],['Ukuran','Membesar atau mengecil secara bertahap.'],['Bentuk','Bangun berganti dengan pola (segitiga → segi empat → segi lima: sisi bertambah).'])}
+<div class="key"><b>Teknik:</b> fokus pada satu unsur kecil (misalnya titik hitam) dan lacak gerakannya di semua gambar. Untuk soal ketidaksamaan, cari satu gambar yang melanggar aturan yang diikuti semua gambar lain (misalnya pencerminan versus rotasi).</div>`]
+ ],
+ x:[['Deret: 4, 7, 12, 19, 28, …','39. Selisihnya 3, 5, 7, 9, lalu 11.'],
+    ['Semua peneliti teliti. Sebagian dosen adalah peneliti. Maka …','Sebagian dosen teliti.'],
+    ['Harga turun 20% lalu turun lagi 25%. Total penurunan …','40%. 0,8 × 0,75 = 0,6, jadi harga tinggal 60%.']],
+ s:['Kerjakan soal yang cepat dulu; tandai soal hitungan panjang dan kembali di akhir.','Gunakan substitusi pilihan jawaban dan perkiraan kasar untuk mencoret pilihan.','Latih deret dan pecahan–persen tiap hari 10 menit sampai refleks.']},
+/* ======================= TKP ======================= */
 {id:'tkp',g:'SKD',n:'TKP',t:'Tes Karakteristik Pribadi',
- e:'Mengukur perilaku kerja yang diharapkan dari ASN. Tidak ada jawaban yang salah total: setiap pilihan bernilai 1 sampai 5. Tugas Anda memilih respons yang paling ideal dan paling profesional.',
- m:[['Pelayanan publik','Responsif, ramah, dan memberi solusi, tetap mengikuti prosedur.'],
-    ['Jejaring kerja','Membangun dan merawat kerja sama, berbagi informasi, dan terbuka pada kolaborasi.'],
-    ['Sosial budaya','Menghargai keberagaman, mudah beradaptasi di lingkungan berbeda, dan tidak diskriminatif.'],
-    ['Teknologi informasi dan komunikasi','Mau belajar dan memanfaatkan teknologi untuk meningkatkan kinerja.'],
-    ['Profesionalisme','Bertanggung jawab, tepat waktu, jujur, dan menjaga kualitas kerja.'],
-    ['Anti radikalisme','Menolak paham yang mengancam Pancasila dan persatuan, serta meluruskan dengan cara yang santun dan sesuai aturan.']],
- x:[['Atasan memberi tugas mendadak di luar bidang Anda dengan tenggat singkat. Pilihan bernilai tertinggi biasanya …','"Menerima dan segera mempelajari apa yang dibutuhkan agar tugas selesai dengan baik." Pilihan yang menolak, mengeluh, atau melempar tugas bernilai rendah.'],
-    ['Pola jawaban bernilai 5 pada TKP','Proaktif, menyelesaikan masalah sendiri dulu, mengutamakan kepentingan organisasi dan publik, tetap santun, dan sesuai prosedur.']],
- s:['Pilih yang paling ideal, bukan yang paling realistis bagi Anda pribadi.','Hindari pilihan yang pasif (membiarkan, diam), emosional, melempar tanggung jawab, atau melanggar prosedur.','Kalau dua pilihan tampak baik, pilih yang langsung menyelesaikan masalah daripada yang menunda atau mendelegasikan.']},
+ e:'Mengukur perilaku kerja yang diharapkan dari ASN melalui situasi kerja. Setiap pilihan bernilai 1 sampai 5, tidak ada nilai nol. Pahami apa yang dicari pada setiap aspek, maka Anda bisa mengenali pilihan bernilai 5.',
+ m:[
+ ['Cara menilai pilihan TKP','Ciri jawaban bernilai 5 sampai 1',`
+${T(['Nilai','Ciri umum respons'],
+['5','Proaktif, langsung menyelesaikan masalah, sesuai prosedur, mengutamakan kepentingan organisasi dan publik, santun.'],
+['4','Baik tetapi kurang tuntas: menyelesaikan sebagian, mencari bantuan, atau menunda sedikit dengan alasan wajar.'],
+['3','Netral atau normatif: melakukan yang diminta saja, mendelegasikan, atau menyerahkan ke pihak lain.'],
+['2','Pasif atau menghindar: menunda, membiarkan, mengeluh tetapi tetap mengerjakan.'],
+['1','Menolak, emosional, melanggar aturan, mementingkan diri sendiri, atau merugikan orang lain.'])}
+<div class="key"><b>Kata pemicu nilai rendah:</b> membiarkan, diam saja, menolak, menyalahkan, mengeluh, menunda, terserah. <b>Kata pemicu nilai tinggi:</b> segera, mencari solusi, berkoordinasi, mempelajari, sesuai prosedur.</div>
+<p>Ingat: TKP mencari respons <b>ideal</b> seorang ASN, bukan respons yang paling sering dilakukan orang. Ketika ragu antara dua pilihan yang sama-sama baik, pilih yang <b>bertindak sendiri dan tuntas</b> dibanding yang mendelegasikan atau menunggu.</p>`],
+ ['Pelayanan publik','Responsif, solutif, ramah, sesuai standar',`
+<p>Inti: masyarakat (termasuk mahasiswa) dilayani dengan cepat, tepat, ramah, dan sesuai standar pelayanan. Indikatornya: memahami kebutuhan pengguna layanan, memberi kepastian, tidak mempersulit, adil tanpa pilih kasih, dan menindaklanjuti keluhan.</p>
+<ul><li><b>Nilai 5:</b> menanggapi keluhan sendiri, memberi kepastian waktu, menyelesaikan atau mengantarkan ke unit yang tepat.</li>
+<li><b>Nilai rendah:</b> menyuruh kembali lain hari tanpa kepastian, berkata "bukan urusan saya", melayani teman lebih dulu.</li></ul>
+<div class="key"><b>Jebakan:</b> "langsung menyelesaikan dengan melanggar prosedur" bukan nilai 5. Cepat tetapi tetap sesuai aturan.</div>`],
+ ['Jejaring kerja','Membangun dan memanfaatkan relasi untuk tujuan organisasi',`
+<p>Inti: kemampuan membangun dan memelihara hubungan kerja, berbagi informasi, dan berkolaborasi lintas unit atau instansi untuk tujuan organisasi.</p>
+<ul><li><b>Nilai 5:</b> menerima ajakan kolaborasi dan mengatur peran sesuai kapasitas, aktif berbagi informasi, menjaga hubungan baik setelah kegiatan selesai.</li>
+<li><b>Nilai rendah:</b> menolak kerja sama karena sibuk, hanya mau bekerja dengan orang yang dikenal, memanfaatkan relasi untuk kepentingan pribadi.</li></ul>`],
+ ['Sosial budaya','Adaptasi, menghargai keberagaman, tidak diskriminatif',`
+<p>Inti: mampu beradaptasi dan bekerja dengan orang dari latar suku, agama, budaya, dan pendapat yang berbeda, serta menjaga keharmonisan.</p>
+<ul><li><b>Nilai 5:</b> berbaur, mempelajari budaya setempat, menyusun kegiatan yang melibatkan semua latar, menengahi konflik secara adil.</li>
+<li><b>Nilai rendah:</b> hanya bergaul dengan kelompok sendiri, mengomentari kebiasaan budaya lain secara negatif, membiarkan diskriminasi.</li></ul>`],
+ ['Teknologi informasi dan komunikasi','Mau belajar dan memanfaatkan TIK secara bertanggung jawab',`
+<p>Inti: terbuka terhadap teknologi baru, cepat mempelajarinya, dan memakainya untuk meningkatkan kinerja, serta bijak bermedia sosial.</p>
+<ul><li><b>Nilai 5:</b> mengikuti pelatihan dan langsung menerapkan, membantu rekan yang kesulitan, memverifikasi informasi sebelum membagikan.</li>
+<li><b>Nilai rendah:</b> bertahan dengan cara lama sampai dipaksa, menyerahkan seluruh urusan teknologi ke orang lain, menyebarkan informasi tanpa cek.</li></ul>`],
+ ['Profesionalisme','Tanggung jawab, disiplin, jujur, berkualitas',`
+<p>Inti: bekerja sesuai kompetensi dan standar, bertanggung jawab atas hasil, disiplin waktu, jujur, serta terus mengembangkan diri.</p>
+<ul><li><b>Nilai 5:</b> menyelesaikan tugas tepat waktu dengan kualitas baik, mengakui dan memperbaiki kesalahan, menerima tugas baru sambil belajar.</li>
+<li><b>Nilai rendah:</b> menunda, memalsukan data agar cepat selesai, mencampuradukkan urusan pribadi dan dinas, menolak tugas karena bukan bidangnya.</li></ul>`],
+ ['Anti radikalisme','Menolak paham yang mengancam Pancasila dan NKRI',`
+<p>Inti: memahami bahaya paham yang ingin mengganti ideologi Pancasila atau memaksakan kehendak dengan kekerasan, serta menolaknya dengan cara yang benar.</p>
+<ul><li><b>Nilai 5:</b> mengingatkan dengan santun disertai penjelasan, melaporkan kepada pimpinan atau pihak berwenang bila berlanjut, aktif menyebarkan nilai moderasi dan toleransi.</li>
+<li><b>Nilai rendah:</b> diam karena takut konflik, ikut menyebarkan, atau menanggapi dengan kemarahan dan kekerasan.</li></ul>
+<div class="key"><b>Ciri paham radikal yang perlu dikenali:</b> intoleran (menganggap yang berbeda salah), fanatik, eksklusif, dan membenarkan kekerasan untuk tujuan politik atau ideologis.</div>`]
+ ],
+ x:[['Atasan memberi tugas mendadak di luar bidang Anda dengan tenggat singkat. Pilihan bernilai tertinggi biasanya …','"Menerima dan segera mempelajari apa yang dibutuhkan agar tugas selesai dengan baik."'],
+    ['Mahasiswa mengeluh nilainya belum keluar. Mana yang bernilai 5?','Mengecek penyebabnya dan memberi kepastian kapan selesai. "Meminta mahasiswa ke bagian akademik besok" lebih rendah karena tidak tuntas.']],
+ s:['Baca semua pilihan dulu, urutkan dari yang paling ideal sampai paling buruk.','Jangan memilih jawaban ekstrem yang melanggar prosedur meskipun terlihat cepat.','TKP banyak soalnya; jangan terlalu lama per soal. Andalkan pola nilai di atas.']},
+/* ======================= ETIKA & TRIDHARMA ======================= */
 {id:'etk',g:'SKB',n:'Etika & Tridharma',t:'Etika dan Tridharma Perguruan Tinggi',
- e:'Mengukur pemahaman Anda tentang tugas pokok dosen dan etika akademik. Bagian ini paling dekat dengan pekerjaan sehari-hari Anda, jadi jangan diremehkan karena bobot SKB 60%.',
- m:[['Tridharma','Pendidikan dan pengajaran, penelitian, serta pengabdian kepada masyarakat (UU 12/2012 tentang Pendidikan Tinggi). Kenali contoh kegiatan di tiap dharma.'],
-    ['Kedudukan dan tugas dosen','UU 14/2005 tentang Guru dan Dosen: dosen adalah pendidik profesional dan ilmuwan dengan tugas utama mentransformasikan, mengembangkan, dan menyebarluaskan ilmu pengetahuan, teknologi, dan seni melalui tridharma.'],
-    ['Jabatan akademik','Asisten Ahli, Lektor, Lektor Kepala, Profesor. Pahami gambaran umum beban kerja dan kewajiban pelaporan kinerja dosen.'],
-    ['Kebebasan akademik','Kebebasan akademik, kebebasan mimbar akademik, dan otonomi keilmuan (Pasal 8 UU 12/2012), dijalankan secara bertanggung jawab.'],
-    ['Integritas akademik','Fabrikasi (mengarang data), falsifikasi (mengubah data), plagiarisme (termasuk gagasan dan auto-plagiarisme), kepengarangan yang tidak sah, serta duplikasi publikasi. Acuan: Permendikbudristek 39/2021 tentang Integritas Akademik.'],
-    ['Etika profesi dan ASN','Konflik kepentingan, gratifikasi, objektivitas penilaian mahasiswa, kerahasiaan data, serta nilai dasar ASN BerAKHLAK (Berorientasi pelayanan, Akuntabel, Kompeten, Harmonis, Loyal, Adaptif, Kolaboratif).']],
- x:[['Dosen menghapus data responden yang tidak mendukung hipotesis sebelum analisis. Ini termasuk …','Falsifikasi, karena data asli dimanipulasi atau dibuang agar hasil sesuai harapan. Kalau datanya dikarang dari awal, itu fabrikasi.'],
-    ['Mana yang termasuk pengabdian kepada masyarakat?','Melatih kelompok tani menerapkan teknologi hasil riset. Mengajar di kelas termasuk pendidikan, dan menulis artikel jurnal termasuk penelitian.'],
-    ['Anda diminta menilai proposal hibah yang diajukan pasangan Anda. Langkah yang tepat …','Menyatakan konflik kepentingan dan mundur sebagai penilai proposal itu.']],
- s:['Kaitkan setiap pilihan jawaban dengan salah satu dharma atau prinsip etika: mana yang paling jujur, objektif, dan bertanggung jawab?','Bedakan istilah yang mirip: fabrikasi dan falsifikasi, plagiarisme dan parafrasa yang dirujuk.','Baca sekilas UU 12/2012 dan UU 14/2005 pada bagian definisi, tugas, hak, dan kewajiban dosen.']},
+ e:'Mengukur pemahaman tentang tugas pokok dosen (tridharma), kedudukan dan karier dosen, kebebasan akademik, integritas akademik, serta etika profesi dan nilai ASN. Ini materi yang paling dekat dengan pekerjaan Anda dan termasuk dalam SKB yang berbobot 60%.',
+ m:[
+ ['Tridharma perguruan tinggi','Pendidikan, penelitian, pengabdian, beserta contoh kegiatannya',`
+<p>Menurut UU 12/2012 tentang Pendidikan Tinggi, <b>tridharma</b> adalah kewajiban perguruan tinggi untuk menyelenggarakan pendidikan, penelitian, dan pengabdian kepada masyarakat. Dosen melaksanakannya sebagai tugas utama.</p>
+${T(['Dharma','Tujuan','Contoh kegiatan dosen'],
+['Pendidikan dan pengajaran','Mengembangkan potensi mahasiswa menjadi lulusan yang kompeten dan berkarakter','Mengajar dan merancang RPS, membimbing skripsi/tesis, menguji, mengembangkan bahan ajar dan buku ajar, membina kegiatan mahasiswa, menjadi dosen pembimbing akademik.'],
+['Penelitian','Menghasilkan ilmu pengetahuan dan teknologi baru melalui metode ilmiah','Melaksanakan penelitian, menulis artikel jurnal, menyajikan di seminar, menulis buku referensi atau monograf, menghasilkan paten atau HKI.'],
+['Pengabdian kepada masyarakat','Memanfaatkan ilmu pengetahuan dan teknologi untuk memajukan kesejahteraan masyarakat dan mencerdaskan kehidupan bangsa','Menerapkan hasil riset untuk UMKM atau desa, pelatihan dan penyuluhan, konsultasi kepakaran, pendampingan masyarakat, KKN tematik.'])}
+<p>Di luar tridharma ada <b>kegiatan penunjang</b>, misalnya menjadi panitia, anggota senat, pengurus organisasi profesi, atau reviewer jurnal.</p>
+<div class="key"><b>Cara membedakan:</b> pertanyaan kuncinya adalah "siapa sasarannya dan apa hasilnya?" Mahasiswa dan pembelajaran = pendidikan. Pengetahuan baru = penelitian. Masyarakat di luar kampus yang langsung merasakan manfaat = pengabdian.</div>`],
+ ['Kedudukan, kualifikasi, hak, dan kewajiban dosen','UU 14/2005 dan aturan karier terbaru',`
+<p><b>UU 14/2005 tentang Guru dan Dosen</b> mendefinisikan dosen sebagai pendidik profesional dan ilmuwan dengan tugas utama mentransformasikan, mengembangkan, dan menyebarluaskan ilmu pengetahuan, teknologi, dan seni melalui pendidikan, penelitian, dan pengabdian kepada masyarakat.</p>
+<h5>Kualifikasi dan sertifikasi</h5>
+<ul><li>Kualifikasi akademik minimum: <b>magister</b> untuk mengajar program diploma atau sarjana, dan <b>doktor</b> untuk program pascasarjana.</li>
+<li>Dosen yang memenuhi syarat memperoleh <b>sertifikat pendidik</b> (serdos), yang menjadi dasar tunjangan profesi.</li></ul>
+<h5>Kewajiban dosen (ringkasan Pasal 60 UU 14/2005)</h5>
+<ol><li>Melaksanakan pendidikan, penelitian, dan pengabdian kepada masyarakat.</li>
+<li>Merencanakan, melaksanakan, dan mengevaluasi pembelajaran.</li>
+<li>Meningkatkan kualifikasi akademik dan kompetensi secara berkelanjutan.</li>
+<li>Bertindak objektif dan tidak diskriminatif.</li>
+<li>Menjunjung tinggi peraturan, hukum, kode etik, serta nilai agama dan etika.</li>
+<li>Memelihara dan memupuk persatuan dan kesatuan bangsa.</li></ol>
+<h5>Hak dosen (ringkas)</h5>
+<p>Penghasilan di atas kebutuhan hidup minimum, promosi dan penghargaan, perlindungan dalam melaksanakan tugas dan hak atas kekayaan intelektual, kesempatan meningkatkan kompetensi, kebebasan akademik, serta kebebasan berserikat dalam organisasi profesi.</p>
+<h5>Aturan karier terbaru</h5>
+<p>Ketentuan rinci tentang beban kerja, kode etik, sertifikasi, dan karier dosen kini diatur dalam <b>Permendiktisaintek 52/2025 tentang Profesi, Karier, dan Penghasilan Dosen</b>, yang menggantikan Permendikbudristek 44/2024. Baca bagian beban kerja dan kode etiknya bila sempat.</p>`],
+ ['Jabatan akademik','Jenjang, syarat umum, dan maknanya',`
+${T(['Jenjang','Keterangan umum'],
+['Asisten Ahli','Jenjang awal jabatan akademik dosen.'],['Lektor','Jenjang kedua.'],['Lektor Kepala','Jenjang ketiga; umumnya mensyaratkan karya ilmiah di jurnal bereputasi.'],
+['Profesor (Guru Besar)','Jenjang tertinggi; wajib berkualifikasi doktor dan memiliki karya ilmiah bereputasi internasional. Profesor punya kewajiban khusus menulis buku dan karya ilmiah serta menyebarluaskan gagasan untuk mencerahkan masyarakat.'])}
+<div class="key"><b>Urutan:</b> Asisten Ahli → Lektor → Lektor Kepala → Profesor. Soal sering menukar urutan Lektor dan Lektor Kepala, atau memasukkan istilah yang tidak ada (misalnya "Guru Besar Madya").</div>
+<p>Kenaikan jabatan akademik didasarkan pada kinerja tridharma dan penunjang yang dinilai dan didokumentasikan. Sistem penilaiannya mengikuti aturan karier dosen yang berlaku, jadi detail angka kreditnya bisa berubah; yang penting dipahami adalah jenjang, syarat kualifikasi, dan prinsip bahwa kenaikan berbasis kinerja.</p>`],
+ ['Kebebasan akademik dan otonomi keilmuan','Tiga kebebasan dalam UU 12/2012 dan batasnya',`
+<p>UU 12/2012 menjamin tiga hal bagi sivitas akademika:</p>
+${T(['Konsep','Makna (ringkas)'],
+['Kebebasan akademik','Kebebasan sivitas akademika untuk mendalami dan mengembangkan ilmu pengetahuan dan teknologi secara bertanggung jawab melalui tridharma.'],
+['Kebebasan mimbar akademik','Wewenang profesor dan/atau dosen yang memiliki otoritas dan wibawa ilmiah untuk menyatakan secara terbuka dan bertanggung jawab hal-hal yang berkenaan dengan rumpun dan cabang ilmunya.'],
+['Otonomi keilmuan','Otonomi sivitas akademika pada suatu cabang ilmu untuk menemukan, mengembangkan, mengungkapkan, dan/atau mempertahankan kebenaran ilmiah menurut kaidah keilmuan.'])}
+<div class="key"><b>Batasnya:</b> semua dijalankan secara <b>bertanggung jawab</b>, sesuai kaidah keilmuan, norma, dan peraturan. Kebebasan akademik bukan kebebasan berpolitik praktis, menyebarkan ujaran kebencian, atau mengabaikan kewajiban.</div>`],
+ ['Integritas akademik','Enam bentuk pelanggaran menurut Permendikbudristek 39/2021',`
+<p>Permendikbudristek 39/2021 tentang Integritas Akademik dalam Menghasilkan Karya Ilmiah (menggantikan Permendiknas 17/2010 tentang plagiat) mengatur enam bentuk pelanggaran:</p>
+${T(['Pelanggaran','Pengertian','Contoh'],
+['Fabrikasi','Mengarang atau membuat data atau hasil penelitian yang tidak pernah ada','Mengisi kuesioner sendiri seolah-olah dari responden.'],
+['Falsifikasi','Mengubah, memanipulasi, atau menghilangkan data atau hasil agar sesuai keinginan','Membuang data yang tidak mendukung hipotesis; mengedit gambar hasil uji.'],
+['Plagiat','Mengambil karya atau gagasan orang lain, atau karya sendiri yang sudah terbit, tanpa menyebut sumber secara tepat','Menyalin paragraf tanpa sitasi; parafrasa gagasan orang tanpa rujukan; menerbitkan ulang karya sendiri tanpa menyebutkannya (auto-plagiat).'],
+['Kepengarangan yang tidak sah','Mencantumkan orang yang tidak berkontribusi, atau menghilangkan orang yang berkontribusi, sebagai penulis','Gift author (menambahkan nama pejabat), ghost author (penulis bayaran tidak dicantumkan), atau menyuruh orang lain menulis lalu mengakui sebagai karya sendiri.'],
+['Konflik kepentingan','Kepentingan pribadi atau pihak tertentu memengaruhi objektivitas penelitian atau penilaian','Meneliti produk perusahaan milik keluarga tanpa pengungkapan; menilai naskah rekan dekat.'],
+['Pengajuan jamak','Mengirim naskah yang sama ke lebih dari satu jurnal atau penerbit secara bersamaan, atau menerbitkannya berulang','Mengirim artikel ke dua jurnal sekaligus untuk "cari yang cepat terbit".'])}
+<h5>Praktik yang benar</h5>
+<ul><li>Selalu sitasi sumber gagasan, bukan hanya kalimat. Parafrasa tetap wajib dirujuk.</li>
+<li>Penulis adalah orang yang berkontribusi substansial (merancang, mengumpulkan atau menganalisis data, menulis atau merevisi), menyetujui naskah akhir, dan bertanggung jawab atas isinya.</li>
+<li>Simpan data mentah dan catatan penelitian; ajukan ke komisi etik bila melibatkan manusia atau hewan; minta persetujuan setelah penjelasan (informed consent) dan jaga kerahasiaan responden.</li>
+<li>Hindari jurnal predator: proses cepat tanpa telaah sejawat yang nyata, biaya tinggi, ruang lingkup tidak jelas.</li></ul>`],
+ ['Etika profesi dan nilai dasar ASN','BerAKHLAK, netralitas, konflik kepentingan, etika pembelajaran',`
+<h5>Nilai dasar ASN: BerAKHLAK</h5>
+${T(['Nilai','Perilaku yang diharapkan'],
+['Berorientasi pelayanan','Memahami dan memenuhi kebutuhan masyarakat; ramah, cekatan, solutif, dapat diandalkan; terus memperbaiki layanan.'],
+['Akuntabel','Jujur, bertanggung jawab, cermat, disiplin; menggunakan barang milik negara secara efisien; tidak menyalahgunakan kewenangan.'],
+['Kompeten','Terus belajar dan mengembangkan kapabilitas; membantu orang lain belajar; melaksanakan tugas dengan kualitas terbaik.'],
+['Harmonis','Menghargai setiap orang apa pun latar belakangnya; suka menolong; membangun lingkungan kerja yang kondusif.'],
+['Loyal','Setia pada Pancasila, UUD 1945, NKRI, dan pemerintahan yang sah; menjaga nama baik instansi; menjaga rahasia jabatan.'],
+['Adaptif','Cepat menyesuaikan diri dengan perubahan; terus berinovasi; bertindak proaktif.'],
+['Kolaboratif','Memberi kesempatan berkontribusi kepada berbagai pihak; terbuka bekerja sama; menggerakkan sumber daya untuk tujuan bersama.'])}
+<p>Nilai ini dikukuhkan dalam UU 20/2023 tentang ASN, dengan slogan "Bangga Melayani Bangsa".</p>
+<h5>Netralitas ASN</h5>
+<p>ASN tidak boleh menjadi anggota atau pengurus partai politik, dan harus netral dalam pemilu (tidak berkampanye, tidak memakai fasilitas negara untuk kepentingan politik, tidak menunjukkan keberpihakan di media sosial).</p>
+<h5>Etika dalam pembelajaran dan penilaian</h5>
+<ul><li>Menilai mahasiswa secara objektif berdasarkan kriteria yang diumumkan; tidak diskriminatif.</li>
+<li>Tidak meminta atau menerima imbalan terkait nilai, bimbingan, atau kelulusan.</li>
+<li>Menjaga hubungan profesional dengan mahasiswa; mencegah dan melaporkan kekerasan, termasuk kekerasan seksual, di lingkungan kampus.</li>
+<li>Mengungkapkan konflik kepentingan (kerabat yang diuji, proposal pasangan) dan mundur dari keputusan terkait.</li></ul>`]
+ ],
+ x:[['Dosen menghapus data responden yang tidak mendukung hipotesis sebelum analisis. Ini termasuk …','Falsifikasi. Kalau datanya dikarang dari awal, itu fabrikasi.'],
+    ['Mana yang termasuk pengabdian kepada masyarakat?','Melatih kelompok tani menerapkan teknologi hasil riset. Mengajar di kelas termasuk pendidikan; menulis artikel jurnal termasuk penelitian.'],
+    ['Mengirim artikel yang sama ke dua jurnal sekaligus agar cepat terbit termasuk …','Pengajuan jamak.'],
+    ['Nilai ASN yang tercermin saat dosen tetap jujur mengisi laporan kinerja meski tidak diperiksa adalah …','Akuntabel.']],
+ s:['Kaitkan setiap pilihan dengan satu dharma atau satu jenis pelanggaran integritas, lalu pilih yang paling tepat.','Bedakan istilah yang mirip: fabrikasi dan falsifikasi; gift author dan ghost author; kebebasan akademik dan kebebasan mimbar akademik.','Untuk soal kasus etika, pilihan terbaik biasanya: ungkapkan, mundur dari konflik, ikuti aturan, dan laporkan bila perlu.']},
+/* ======================= ENGLISH ======================= */
 {id:'eng',g:'SKB',n:'Bahasa Inggris',t:'Literasi Bahasa Inggris',
- e:'Mengukur kemampuan memahami bahasa Inggris akademik: tata bahasa, kosakata, dan pemahaman bacaan. Bentuknya mirip TOEFL atau tes bahasa Inggris akademik.',
- m:[['Subject–verb agreement','Subjek tunggal atau jamak, "neither…nor" dan "either…or" (kata kerja mengikuti subjek terdekat), "each/every" (tunggal), "the number of" (tunggal) dan "a number of" (jamak).'],
-    ['Tenses dan conditionals','Present perfect dan past simple, pengandaian tipe 1–3, serta inversi ("Had I known…").'],
-    ['Struktur kalimat','Passive voice, relative clause (who, which, whose), paralelisme, gerund dan to-infinitive, serta preposisi setelah kata tertentu ("despite" + noun, "although" + clause).'],
-    ['Kosakata akademik','Kata seperti analyze, significant, mitigate, scrutinize, comprehensive, hypothesis, evidence, imply, dan derive. Tebak arti dari konteks kalimat.'],
-    ['Reading comprehension','Main idea, detail, inference, reference ("it/they" merujuk ke apa), makna kata dalam konteks, dan tujuan penulis.']],
- x:[['The number of applicants ___ increased this year.','has. "The number of" bersifat tunggal. Bandingkan dengan "A number of applicants have…" yang jamak.'],
-    ['Although the budget was limited, … / Despite ___ limited budget, …','"the". Setelah "despite" harus frasa benda, bukan klausa.'],
-    ['Soal "main idea"','Pilih jawaban yang mencakup seluruh paragraf, bukan detail di satu kalimat saja. Biasanya gagasan pokok ada di kalimat pertama atau terakhir.']],
- s:['Untuk bacaan, baca pertanyaannya dulu, baru cari bagian teks yang relevan.','Untuk tata bahasa, temukan subjek dan kata kerja utama sebelum melihat pilihan jawaban.','Latihan rutin 15 menit sehari dengan abstrak jurnal berbahasa Inggris di bidang Anda.']},
+ e:'Mengukur kemampuan memahami bahasa Inggris akademik: tata bahasa (structure), kosakata, dan pemahaman bacaan. Bentuk soalnya mirip TOEFL. Pelajari aturan di bawah dengan contoh, karena soal tata bahasa biasanya menguji pola yang sama berulang-ulang.',
+ m:[
+ ['Subject–verb agreement','Kata kerja harus cocok dengan subjeknya',`
+${T(['Aturan','Contoh'],
+['Subjek jamak → verb jamak','The <b>results</b> of the study <b>are</b> consistent.'],
+['Frasa di antara subjek dan verb tidak mengubah subjek','The <b>list</b> of items <b>is</b> on the desk. (bukan "are")'],
+['each, every, everyone, nobody → tunggal','<b>Every</b> student <b>has</b> a laptop.'],
+['neither…nor / either…or / not only…but also → ikut subjek terdekat','Neither the students nor the <b>lecturer was</b> aware.'],
+['the number of → tunggal; a number of → jamak','The number of applicants <b>has</b> increased. A number of applicants <b>have</b> withdrawn.'],
+['Uncountable noun → tunggal','The <b>information</b> <b>is</b> accurate. The <b>research</b> <b>shows</b>…'],
+['Kata berakhiran -s tetapi tunggal','Mathematics <b>is</b>… The news <b>is</b>… Economics <b>is</b>…'],
+['Data dan criteria (formal) → jamak','These data <b>suggest</b>… The criteria <b>are</b>…'])}
+<div class="key"><b>Teknik:</b> coret semua frasa preposisi (of…, with…, in…) dan anak kalimat, lalu cocokkan sisa subjek dengan kata kerjanya.</div>`],
+ ['Tenses','Bentuk dan kapan dipakai',`
+${T(['Tense','Bentuk','Penanda / penggunaan'],
+['Simple present','V1 / V1+s','Fakta umum, kebiasaan: Water <b>boils</b> at 100°C.'],
+['Present continuous','am/is/are + V-ing','Sedang terjadi: The team <b>is analyzing</b> the data.'],
+['Present perfect','have/has + V3','Sudah terjadi, relevan sekarang; since, for, already, yet, recently: We <b>have published</b> three papers since 2020.'],
+['Simple past','V2','Waktu lampau jelas; yesterday, in 2019, ago: The survey <b>was conducted</b> in 2019.'],
+['Past perfect','had + V3','Lebih dulu dari peristiwa lampau lain: The data <b>had been collected</b> before the policy changed.'],
+['Simple future','will + V1','Rencana atau prediksi: The results <b>will be announced</b> next week.'],
+['Future perfect','will have + V3','Selesai sebelum titik waktu di masa depan; by next year: By 2027, we <b>will have completed</b> the study.'])}
+<div class="key"><b>Paling sering diuji:</b> present perfect (since/for) dibanding simple past (waktu lampau spesifik). "Since 2020" → have/has + V3. "In 2020" → V2.</div>`],
+ ['Conditionals dan inversi','Tipe 0–3, mixed, dan bentuk tanpa "if"',`
+${T(['Tipe','Pola','Makna','Contoh'],
+['0','If + present, present','Fakta umum','If you heat ice, it melts.'],
+['1','If + present, will + V1','Mungkin terjadi','If the grant is approved, we will start in May.'],
+['2','If + past, would + V1','Tidak nyata sekarang','If I had more time, I would write a book.'],
+['3','If + had V3, would have V3','Tidak nyata di masa lampau','If the data had been collected earlier, the analysis would have been finished.'],
+['Mixed','If + had V3, would + V1','Masa lampau berpengaruh ke sekarang','If I had studied abroad, I would speak better English now.'])}
+<h5>Inversi (tanpa "if")</h5>
+<div class="f">Had the data been collected earlier, …  = If the data had been collected earlier, …
+Were I in charge, …                     = If I were in charge, …
+Should you need help, …                 = If you should need help, …</div>
+<p>Catatan: untuk kondisi tidak nyata dengan "to be", gunakan <b>were</b> untuk semua subjek (If I were…).</p>`],
+ ['Struktur kalimat lain yang sering diuji','Passive, relative clause, gerund/infinitive, paralelisme, konjungsi',`
+<h5>Passive voice</h5>
+<p>be + V3. Tense dilihat dari bentuk "be": The paper <b>is reviewed</b> / <b>was reviewed</b> / <b>has been reviewed</b> / <b>will be reviewed</b> / <b>is being reviewed</b>.</p>
+<h5>Relative clause</h5>
+${T(['Kata','Untuk','Contoh'],
+['who','orang (subjek)','The lecturer <b>who</b> teaches statistics…'],['whom','orang (objek)','The student <b>whom</b> I supervised…'],['whose','kepemilikan','The researcher <b>whose</b> paper won…'],
+['which','benda (bisa dengan koma)','The method, <b>which</b> is simple, …'],['that','orang/benda, tanpa koma','The tool <b>that</b> we used…'],['where / when','tempat / waktu','The lab <b>where</b> we work…'])}
+<h5>Gerund dan to-infinitive</h5>
+<ul><li><b>Diikuti V-ing:</b> enjoy, avoid, consider, finish, suggest, recommend, mind, keep, admit, deny; setelah preposisi (interested <b>in doing</b>, look forward <b>to receiving</b>).</li>
+<li><b>Diikuti to + V1:</b> want, decide, plan, hope, agree, refuse, expect, manage, need, fail.</li>
+<li><b>Makna berbeda:</b> stop <b>to smoke</b> (berhenti untuk merokok) vs stop <b>smoking</b> (berhenti merokok); remember <b>to send</b> (ingat untuk mengirim) vs remember <b>sending</b> (ingat pernah mengirim).</li></ul>
+<h5>Paralelisme</h5>
+<p>Unsur yang dihubungkan and, or, but, both…and, not only…but also harus sejenis: The method is <b>simple, efficient, and reliable</b> (bukan "and it is reliable"). She likes <b>reading, writing, and teaching</b>.</p>
+<h5>Konjungsi dan preposisi kontras/sebab</h5>
+${T(['Diikuti klausa (S + V)','Diikuti frasa benda / V-ing'],
+['although, even though, though','despite, in spite of'],['because, since, as','because of, due to, owing to'],['while, whereas','unlike'])}
+<p>Contoh: <b>Although</b> funding was limited, … / <b>Despite</b> the limited funding, … / <b>Despite</b> having limited funding, …</p>
+<h5>Kata yang sering tertukar</h5>
+<p><b>affect</b> (verb, memengaruhi) – <b>effect</b> (noun, akibat); <b>principle</b> (prinsip) – <b>principal</b> (utama/kepala); <b>fewer</b> (countable) – <b>less</b> (uncountable); <b>its</b> (miliknya) – <b>it's</b> (it is); <b>economic</b> (terkait ekonomi) – <b>economical</b> (hemat).</p>`],
+ ['Kosakata akademik','Kata yang sering muncul di bacaan ilmiah',`
+${T(['Kata','Arti','Kata','Arti'],
+['analyze','menganalisis','mitigate','mengurangi dampak'],['assess','menilai','scrutinize','memeriksa dengan teliti'],['comprehensive','menyeluruh','substantial','besar, cukup banyak'],
+['derive','menurunkan, memperoleh','imply','menyiratkan'],['infer','menyimpulkan','evident','jelas, nyata'],['hypothesis','dugaan sementara','empirical','berdasarkan pengamatan'],
+['significant','penting, bermakna','subsequent','berikutnya'],['prior','sebelumnya','adequate','memadai'],['enhance','meningkatkan','undermine','melemahkan'],
+['comply','mematuhi','allocate','mengalokasikan'],['feasible','layak, mungkin dilakukan','ambiguous','bermakna ganda'],['constraint','kendala, batasan','outcome','hasil'],
+['robust','kuat, andal','preliminary','pendahuluan, awal'],['notwithstanding','meskipun','hence','oleh karena itu'])}
+<h5>Imbuhan untuk menebak arti</h5>
+<p><b>un-, in-, im-, ir-, dis-, non-</b> = tidak (unlikely, inadequate, irrelevant). <b>re-</b> = lagi (reassess). <b>-ize/-ify</b> = membuat jadi (standardize, simplify). <b>-tion/-ment/-ness</b> = kata benda. <b>-ive/-ous/-al</b> = kata sifat. <b>-ly</b> = kata keterangan.</p>`],
+ ['Reading comprehension','Jenis pertanyaan dan cara menjawabnya',`
+${T(['Jenis pertanyaan','Kata kunci soal','Cara menjawab'],
+['Main idea / topic','main idea, mainly about, best title','Lihat kalimat pertama paragraf dan kesimpulan. Pilih yang mencakup seluruh teks, bukan detail.'],
+['Detail','according to the passage, stated','Cari kata kunci di teks; jawaban biasanya parafrasa, bukan salinan kata per kata.'],
+['Negative detail','NOT mentioned, EXCEPT','Coret pilihan yang disebut di teks; yang tersisa jawabannya.'],
+['Inference','infer, imply, suggest, most likely','Kesimpulan logis dari teks, tidak tertulis langsung, tetapi juga tidak melampaui isi teks.'],
+['Reference','the word "it/they/this" refers to','Lihat kata benda sebelum kata ganti, lalu uji dengan menggantinya.'],
+['Vocabulary in context','closest in meaning','Ganti kata dengan pilihan dan cek apakah kalimatnya masih bermakna sama.'],
+['Author\'s purpose / tone','purpose, attitude','Tentukan apakah penulis menjelaskan, membandingkan, mengkritik, atau membujuk.'])}
+<div class="key"><b>Urutan kerja:</b> baca pertanyaan → skim teks untuk struktur → cari jawaban di bagian yang relevan. Jangan memilih jawaban berdasarkan pengetahuan sendiri yang tidak ada di teks.</div>`]
+ ],
+ x:[['The number of applicants ___ increased this year.','has. "The number of" bersifat tunggal.'],
+    ['Despite ___ limited budget, the project succeeded.','the. Setelah "despite" harus frasa benda.'],
+    ['We ___ three articles since 2022.','have published. "Since" menandai present perfect.']],
+ s:['Untuk soal structure, temukan subjek dan kata kerja utama dulu.','Untuk bacaan, baca pertanyaan sebelum teks.','Latih 15 menit sehari dengan abstrak jurnal di bidang Anda; catat kata baru beserta kalimatnya.']},
+/* ======================= PENALARAN ======================= */
 {id:'nal',g:'SKB',n:'Penalaran',t:'Penalaran dan Pemecahan Masalah',
- e:'Mengukur cara Anda menarik kesimpulan, menilai argumen, dan memilih solusi yang paling masuk akal dari data atau situasi. Mirip TIU, tetapi lebih menekankan logika dan pengambilan keputusan.',
- m:[['Logika deduktif','Silogisme, implikasi (jika–maka), modus ponens dan modus tollens, serta kesalahan logika umum seperti menegaskan konsekuen.'],
-    ['Penalaran analitis','Soal penjadwalan, urutan, atau penempatan dengan beberapa syarat. Mulai dari syarat yang paling pasti.'],
-    ['Penalaran kuantitatif','Persentase perubahan, rata-rata, rasio, membaca tabel dan grafik, serta skor berbobot.'],
-    ['Evaluasi argumen','Asumsi tersembunyi, korelasi dan kausalitas, generalisasi berlebihan, serta mana yang memperkuat atau melemahkan argumen.'],
-    ['Pemecahan masalah','Mengidentifikasi akar masalah, menentukan prioritas, dan memilih solusi yang efektif, efisien, dan sesuai aturan.']],
- x:[['Jika dosen lulus sertifikasi, ia menerima tunjangan profesi. Dosen B menerima tunjangan profesi. Apakah pasti B lulus sertifikasi?','Tidak pasti. Ini kesalahan "menegaskan konsekuen". Dari "jika p maka q" dan q benar, p belum tentu benar.'],
-    ['Nilai rata-rata turun dari 80 menjadi 72. Penurunannya berapa persen?','10%. (80 − 72) / 80 = 8/80 = 0,1.'],
-    ['"Prodi dengan banyak dosen doktor punya akreditasi tinggi, jadi menambah dosen doktor pasti menaikkan akreditasi." Kelemahannya?','Korelasi dianggap sebab. Bisa ada faktor lain, seperti dana atau tata kelola, yang memengaruhi keduanya.']],
- s:['Tulis syarat dalam bentuk singkat (A < B, C ≠ Senin) sebelum mencoba menyusun.','Untuk evaluasi argumen, cari dulu kesimpulan dan alasannya, lalu tanyakan: apa yang harus benar agar kesimpulan itu sah?','Untuk soal pemecahan masalah, pilih solusi yang menyelesaikan akar masalah, bukan gejalanya saja.']},
+ e:'Mengukur cara Anda menarik kesimpulan yang sah, menilai kekuatan argumen, membaca data, dan memilih solusi terbaik. Bedanya dengan TIU: lebih banyak menuntut penilaian (argumen dan keputusan), tidak hanya hitungan.',
+ m:[
+ ['Logika deduktif','Implikasi, silogisme, kuantor, kesalahan logika formal',`
+<p>Penalaran deduktif bergerak dari premis umum ke kesimpulan yang <b>pasti</b> benar jika premisnya benar.</p>
+<div class="f">p → q, p      ⇒ q        (modus ponens)       SAH
+p → q, ~q     ⇒ ~p       (modus tollens)      SAH
+p → q, q → r  ⇒ p → r    (silogisme)          SAH
+p → q, q      ⇒ p        (menegaskan konsekuen)  TIDAK SAH
+p → q, ~p     ⇒ ~q       (menyangkal anteseden)  TIDAK SAH</div>
+<h5>Tabel kebenaran ringkas</h5>
+${T(['p','q','p ∧ q','p ∨ q','p → q','p ↔ q'],['B','B','B','B','B','B'],['B','S','S','B','S','S'],['S','B','S','B','B','S'],['S','S','S','S','B','B'])}
+<div class="key"><b>Ingat:</b> p → q hanya salah jika p benar dan q salah. "Hanya jika" membalik arah: "p hanya jika q" berarti p → q.</div>`],
+ ['Penalaran induktif dan analogi','Generalisasi, sebab-akibat, analogi, dan kekuatannya',`
+<p>Penalaran induktif menarik kesimpulan umum dari pengamatan khusus. Kesimpulannya <b>mungkin</b> benar, tidak pasti, sehingga kekuatannya bergantung pada bukti.</p>
+${T(['Jenis','Contoh','Kuat bila …'],
+['Generalisasi','Tiga kelas yang memakai metode X nilainya naik, maka metode X efektif','Sampel cukup besar, acak, dan mewakili.'],
+['Sebab-akibat','Setelah ada kuis mingguan, kehadiran naik','Faktor lain sudah dikendalikan; ada mekanisme yang masuk akal; urutan waktu jelas.'],
+['Analogi','Prodi A berhasil dengan program magang, prodi B yang serupa juga akan berhasil','Kesamaan yang relevan banyak dan perbedaan pentingnya sedikit.'])}`],
+ ['Evaluasi argumen','Premis, kesimpulan, asumsi, memperkuat dan melemahkan',`
+<h5>Anatomi argumen</h5>
+<p><b>Premis</b> (alasan) + <b>asumsi</b> (alasan tersembunyi yang harus benar) → <b>kesimpulan</b>. Kata penanda kesimpulan: jadi, maka, oleh karena itu, sehingga. Penanda premis: karena, sebab, mengingat.</p>
+<h5>Pola soal</h5>
+${T(['Pertanyaan','Cara menjawab'],
+['Asumsi yang mendasari','Cari jembatan antara premis dan kesimpulan. Uji dengan negasi: jika asumsi dinegasikan, argumen runtuh.'],
+['Yang paling memperkuat','Pilih bukti yang mendukung jembatan itu atau menutup penjelasan alternatif.'],
+['Yang paling melemahkan','Pilih fakta yang menunjukkan penjelasan lain, sampel bias, atau hubungan sebab yang keliru.'],
+['Kesimpulan paling tepat','Pilih yang didukung data, tidak berlebihan (hindari kata "semua", "pasti", "selalu" bila data terbatas).'])}
+<h5>Kesalahan logika (fallacy) yang sering muncul</h5>
+${T(['Nama','Ciri'],
+['Korelasi dianggap sebab (post hoc / cum hoc)','Dua hal terjadi bersamaan atau berurutan dianggap pasti sebab-akibat.'],
+['Generalisasi tergesa-gesa','Kesimpulan umum dari sampel sangat kecil atau tidak mewakili.'],
+['Ad hominem','Menyerang orangnya, bukan argumennya.'],
+['Dilema palsu','Seolah hanya ada dua pilihan, padahal ada pilihan lain.'],
+['Lereng licin (slippery slope)','Menganggap satu langkah pasti berujung bencana tanpa bukti.'],
+['Penalaran melingkar','Kesimpulan dipakai sebagai premis.'],
+['Otoritas tidak relevan','Mengandalkan tokoh yang bukan ahli di bidang itu.'])}`],
+ ['Penalaran analitis','Soal syarat, posisi, urutan, pengelompokan',`
+<ol><li><b>Tulis syarat dalam simbol.</b> "B tepat setelah A" → AB berurutan. "C tidak di ujung" → C ≠ 1, C ≠ akhir.</li>
+<li><b>Isi yang pasti dulu</b>, lalu syarat yang paling membatasi.</li>
+<li><b>Buat skenario:</b> jika ada dua kemungkinan, kerjakan keduanya sampai salah satu bertentangan.</li>
+<li><b>Baca jenis pertanyaan:</b> "pasti benar" (benar di semua skenario), "mungkin benar" (benar di minimal satu), "pasti salah" (tidak benar di skenario mana pun).</li></ol>
+<div class="key"><b>Contoh pengelompokan:</b> lima dosen dibagi ke tim riset X (3 orang) dan Y (2 orang). A dan B tidak boleh satu tim. C harus satu tim dengan D. Jika C di Y, maka D juga di Y, sehingga Y penuh; A dan B keduanya di X, padahal tidak boleh. Kesimpulan: C dan D pasti di X.</div>`],
+ ['Penalaran kuantitatif dan membaca data','Persen, poin persen, rasio, rata-rata berbobot, tabel dan grafik',`
+<div class="f">Perubahan (%) = (baru − lama) / lama × 100%
+Poin persen    = selisih dua persentase (30% → 36% = naik 6 poin persen = naik 20%)
+Rata-rata berbobot = Σ(nilai × bobot) / Σ bobot
+Rasio a : b → bagian a = a/(a + b) × total</div>
+<h5>Membaca tabel dan grafik</h5>
+<ul><li>Perhatikan <b>satuan</b> (juta atau miliar, persen atau jumlah) dan <b>periode</b>.</li>
+<li>Bedakan jumlah absolut dan pertumbuhan: angka terbesar belum tentu tumbuh paling cepat.</li>
+<li>Untuk "perkiraan", bulatkan angka lalu hitung kasar; pilih jawaban terdekat.</li>
+<li>Waspadai kesimpulan yang tidak bisa ditarik dari data (misalnya sebab-akibat dari tabel korelasi).</li></ul>
+<div class="key"><b>Skor berbobot (contoh):</b> kualitas 60%, anggaran 40%. Proposal B: 75 × 0,6 + 85 × 0,4 = 45 + 34 = 79.</div>`],
+ ['Pemecahan masalah dan pengambilan keputusan','Langkah sistematis, akar masalah, kriteria, prioritas',`
+<h5>Langkah pemecahan masalah</h5>
+<ol><li><b>Rumuskan masalah</b> dengan jelas: apa yang terjadi, siapa terdampak, sejak kapan.</li>
+<li><b>Cari akar masalah</b>, bukan gejalanya. Teknik "5 Mengapa": tanyakan "mengapa" berulang sampai menemukan penyebab dasar.</li>
+<li><b>Susun beberapa alternatif</b> solusi.</li>
+<li><b>Tetapkan kriteria</b>: efektif (menyelesaikan akar masalah), efisien (biaya dan waktu), sesuai aturan, dan dapat diterima pihak terkait.</li>
+<li><b>Pilih dan laksanakan</b>, lalu <b>evaluasi</b> hasilnya.</li></ol>
+<h5>Menentukan prioritas: matriks penting–mendesak</h5>
+${T(['','Mendesak','Tidak mendesak'],
+['<b>Penting</b>','Kerjakan sekarang (tenggat laporan hibah besok)','Jadwalkan (menulis artikel, pengembangan diri)'],
+['<b>Tidak penting</b>','Delegasikan bila bisa (urusan administrasi rutin)','Kurangi atau tinggalkan'])}
+<div class="key"><b>Pola jawaban terbaik:</b> solusi yang menyelesaikan akar masalah, memakai sumber daya yang ada secara efisien, sesuai aturan, dan tidak menimbulkan masalah baru. Hindari solusi yang hanya menunda, memindahkan masalah ke pihak lain, atau melanggar prosedur.</div>`]
+ ],
+ x:[['Jika dosen lulus sertifikasi, ia menerima tunjangan profesi. Dosen B menerima tunjangan profesi. Apakah pasti B lulus sertifikasi?','Tidak pasti. Ini kesalahan menegaskan konsekuen.'],
+    ['Persentase dosen bergelar doktor naik dari 40% menjadi 50%. Berapa kenaikannya?','10 poin persen, atau naik 25% relatif terhadap 40%.'],
+    ['"Prodi dengan banyak dosen doktor punya akreditasi tinggi, jadi menambah dosen doktor pasti menaikkan akreditasi." Kelemahannya?','Korelasi dianggap sebab; bisa ada faktor lain yang memengaruhi keduanya, dan kata "pasti" berlebihan.']],
+ s:['Untuk soal argumen, tulis singkat premis dan kesimpulan, lalu cari asumsi yang menjembataninya.','Untuk soal data, cek satuan dan bedakan persen dengan poin persen.','Untuk soal pemecahan masalah, pilih solusi yang menyelesaikan akar masalah dan sesuai aturan.']},
+/* ======================= PSIKOLOGI ======================= */
 {id:'psi',g:'SKB',n:'Psikologi',t:'Dimensi Psikologi',
- e:'Mengukur karakter kerja: kestabilan emosi, cara bekerja sama, ketahanan terhadap tekanan, dan integritas. Bentuknya mirip TKP, yaitu situasi dengan pilihan sikap. Kuncinya konsisten dan jujur pada perilaku kerja yang baik.',
- m:[['Stabilitas emosi','Tetap tenang saat dikritik, ditolak, atau berkonflik. Menanggapi dengan argumen, bukan emosi.'],
-    ['Ketahanan kerja dan manajemen stres','Mengatur prioritas saat beban menumpuk dan tidak menunda pekerjaan.'],
-    ['Kerja sama dan komunikasi','Asertif (tegas tetapi santun), mendengar, dan menyelesaikan masalah secara langsung dengan orang yang bersangkutan.'],
-    ['Adaptabilitas','Luwes saat rencana berubah dan cepat menyiapkan alternatif.'],
-    ['Integritas dan tanggung jawab','Jujur meski tidak diawasi, mengakui kesalahan, dan menepati komitmen.'],
-    ['Orientasi berprestasi dan belajar','Menjadikan kegagalan sebagai bahan perbaikan dan mau mempelajari hal baru.']],
- x:[['Artikel Anda ditolak jurnal. Respons bernilai tertinggi …','Mempelajari komentar reviewer, memperbaiki naskah, lalu mengirim ke jurnal yang sesuai. Pilihan berhenti mencoba atau mengirim ulang tanpa perbaikan bernilai rendah.'],
-    ['Mengapa konsistensi penting?','Tes psikologi sering menanyakan hal yang sama dengan kalimat berbeda. Jawaban yang berubah-ubah bisa terbaca sebagai tidak konsisten atau tidak jujur.']],
- s:['Jawab dengan sikap kerja terbaik yang memang Anda yakini. Jangan mencoba menebak "jawaban yang diinginkan" dengan pilihan ekstrem.','Hindari pilihan yang menyalahkan orang lain, pasif, atau emosional.','Istirahat cukup sebelum ujian. Kelelahan memengaruhi konsistensi jawaban.']}
+ e:'Mengukur karakter kerja: stabilitas emosi, ketahanan terhadap tekanan, kerja sama, adaptasi, integritas, dan orientasi berprestasi. Bentuknya biasanya situasi dengan pilihan sikap seperti TKP, atau pernyataan sikap. Pahami dimensi yang dinilai, lalu jawab konsisten dengan perilaku kerja yang baik.',
+ m:[
+ ['Bagaimana tes psikologi bekerja','Konsistensi, kejujuran, dan mengapa tidak bisa "diakali"',`
+<p>Tes kepribadian kerja biasanya mengukur beberapa dimensi sekaligus. Satu dimensi diukur dengan beberapa soal berbeda kalimat. Karena itu, sistem dapat melihat <b>konsistensi</b> jawaban Anda.</p>
+<ul><li><b>Jawab konsisten.</b> Jika di satu soal Anda "selalu tenang saat dikritik" tetapi di soal lain "mudah tersinggung", hasilnya bisa terbaca tidak konsisten.</li>
+<li><b>Hindari kesan sempurna berlebihan.</b> Pilihan yang terlalu ideal di semua hal (misalnya "tidak pernah marah sama sekali") bisa terbaca tidak jujur. Pilih yang realistis tetapi profesional.</li>
+<li><b>Fokus pada perilaku kerja,</b> bukan perasaan pribadi semata.</li>
+<li><b>Kondisi fisik memengaruhi hasil.</b> Tidur cukup, sarapan, dan datang tanpa terburu-buru.</li></ul>`],
+ ['Stabilitas emosi dan pengendalian diri','Tetap tenang dan rasional di bawah tekanan sosial',`
+<p>Kemampuan mengelola emosi saat menghadapi kritik, konflik, kegagalan, atau situasi tidak menyenangkan, sehingga tetap berpikir jernih dan bersikap santun.</p>
+${T(['Respons tinggi','Respons rendah'],
+['Mendengarkan kritik sampai selesai, lalu menanggapi dengan data','Membalas dengan nada tinggi atau menyindir'],
+['Mengambil jeda sebelum menanggapi pesan yang memancing emosi','Langsung bereaksi atau membawa masalah ke media sosial'],
+['Memisahkan kritik terhadap pekerjaan dari perasaan pribadi','Merasa diserang dan menarik diri dari tim'])}`],
+ ['Ketahanan kerja dan manajemen stres','Tahan banting, mengatur beban, tidak menunda',`
+<p>Kemampuan tetap produktif saat beban kerja tinggi, tenggat berdekatan, atau sumber daya terbatas.</p>
+${T(['Respons tinggi','Respons rendah'],
+['Menyusun daftar prioritas dan mengerjakannya satu per satu','Panik dan sulit memulai'],
+['Meminta bantuan atau membagi tugas yang memang bisa dibagi','Menunda sampai mendekati tenggat'],
+['Menjaga kesehatan dan ritme kerja','Mengorbankan kualitas atau kejujuran agar cepat selesai'])}`],
+ ['Kerja sama dan komunikasi','Asertif, menghargai, menyelesaikan konflik secara langsung',`
+<p>Kemampuan bekerja dalam tim, berkomunikasi dengan jelas, dan menyelesaikan perbedaan secara konstruktif. Kuncinya <b>asertif</b>: menyampaikan pendapat secara tegas tetapi tetap menghormati orang lain (berbeda dengan agresif atau pasif).</p>
+${T(['Respons tinggi','Respons rendah'],
+['Membicarakan masalah langsung dengan rekan yang bersangkutan','Mengeluh di belakang atau langsung melapor tanpa bicara dulu'],
+['Menawarkan bantuan saat rekan kesulitan','Mengambil alih diam-diam atau membiarkan'],
+['Menerima keputusan tim sambil memberi masukan lewat jalur yang benar','Menolak melaksanakan keputusan bersama'])}`],
+ ['Adaptabilitas','Luwes terhadap perubahan dan hal baru',`
+<p>Kemampuan menyesuaikan diri dengan perubahan rencana, aturan, teknologi, atau lingkungan kerja, serta cepat menyusun alternatif.</p>
+${T(['Respons tinggi','Respons rendah'],
+['Segera menyiapkan rencana pengganti yang tetap mencapai tujuan','Membatalkan kegiatan atau menyalahkan keadaan'],
+['Mempelajari sistem atau aturan baru dengan antusias','Bertahan dengan cara lama sampai dipaksa'],
+['Melihat perubahan sebagai peluang belajar','Merasa terganggu dan mengeluh berkepanjangan'])}`],
+ ['Integritas dan tanggung jawab','Jujur tanpa pengawasan, menepati komitmen',`
+<p>Kesesuaian antara nilai dan tindakan: jujur, menepati janji, mengakui kesalahan, dan tidak memanfaatkan celah untuk kepentingan pribadi.</p>
+${T(['Respons tinggi','Respons rendah'],
+['Melaporkan kinerja sesuai bukti, meski target belum tercapai','Menambah kegiatan fiktif agar target terpenuhi'],
+['Mengakui kesalahan dan memperbaikinya','Menutupi atau menyalahkan orang lain'],
+['Menyelesaikan tugas yang sudah disanggupi','Meninggalkan tugas di tengah jalan tanpa kabar'])}`],
+ ['Orientasi berprestasi dan kemauan belajar','Menetapkan target, belajar dari kegagalan',`
+<p>Dorongan untuk mencapai hasil terbaik, menetapkan target yang menantang, dan menjadikan kegagalan bahan perbaikan.</p>
+${T(['Respons tinggi','Respons rendah'],
+['Mempelajari komentar reviewer, memperbaiki, dan mengirim lagi','Berhenti mencoba setelah ditolak'],
+['Mencari pelatihan atau mentor untuk kemampuan yang kurang','Merasa cukup dengan kemampuan saat ini'],
+['Menetapkan target kinerja dan memantau kemajuannya','Bekerja tanpa target yang jelas'])}
+<div class="key"><b>Pola umum seluruh dimensi:</b> pilih respons yang tenang, aktif menyelesaikan, jujur, menghargai orang lain, dan mau belajar. Hindari yang pasif, emosional, menyalahkan, atau tidak jujur.</div>`]
+ ],
+ x:[['Artikel Anda ditolak jurnal. Respons bernilai tertinggi …','Mempelajari komentar reviewer, memperbaiki naskah, lalu mengirim ke jurnal yang sesuai.'],
+    ['Rekan satu tim sering terlambat menyelesaikan bagiannya. Respons paling asertif …','Membicarakan kendalanya secara langsung dan menyepakati tenggat baru bersama.']],
+ s:['Jawab dengan sikap kerja terbaik yang benar-benar Anda yakini, dan konsisten.','Hindari pilihan ekstrem atau terlalu sempurna.','Istirahat cukup sebelum ujian; kelelahan memengaruhi konsistensi.']}
 ];
 const $=id=>document.getElementById(id);
-let done={};try{done=JSON.parse(localStorage.getItem('materi-done')||'{}')}catch(e){}
-const save=()=>{try{localStorage.setItem('materi-done',JSON.stringify(done))}catch(e){}};
+let done={};try{done=JSON.parse(localStorage.getItem('materi-done2')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('materi-done2',JSON.stringify(done))}catch(e){}};
 $('tabs').innerHTML=S.map(s=>`<a href="#${s.id}" data-id="${s.id}"><i>${s.g}</i>${s.n}</a>`).join('');
 $('body').innerHTML=S.map((s,k)=>`<section class="sec" id="${s.id}">
  <div class="head"><span class="pill">${s.g}</span><h2>${s.t}</h2></div>
  <div class="ess"><strong>Esensi</strong>${s.e}</div>
- <div class="card"><h3>Materi pokok</h3><ul class="topics">${s.m.map((m,i)=>`<li><input type="checkbox" id="${s.id}-${i}" aria-label="Tandai sudah dikuasai: ${m[0]}"><label for="${s.id}-${i}"><b>${m[0]}</b><span>${m[1]}</span></label></li>`).join('')}</ul>
- <p class="note">Centang materi yang sudah Anda kuasai. Tanda centang tersimpan di browser ini.</p></div>
- <div class="card ex"><h3>Contoh dan pembahasan</h3>${s.x.map(x=>`<details><summary>${x[0]}</summary><div class="ans"><b>Jawaban:</b> ${x[1]}</div></details>`).join('')}</div>
- <div class="card"><h3>Strategi</h3><ul class="tips">${s.s.map(t=>`<li>${t}</li>`).join('')}</ul></div>
- <div class="pager">${k?`<a href="#${S[k-1].id}"><button tabindex="-1">← ${S[k-1].n}</button></a>`:'<span></span>'}${k<S.length-1?`<a href="#${S[k+1].id}"><button tabindex="-1">${S[k+1].n} →</button></a>`:''}</div>
-</section>`).join('');
-document.querySelectorAll('.topics input').forEach(c=>{c.checked=!!done[c.id];c.onchange=()=>{done[c.id]=c.checked;save();prog()}});
-function prog(){const all=document.querySelectorAll('.topics input'),n=[...all].filter(c=>c.checked).length;$('prog').textContent=`Materi dikuasai: ${n} dari ${all.length}`}
-function route(){const id=(location.hash||'#twk').slice(1);const ok=S.some(s=>s.id===id)?id:'twk';
- document.querySelectorAll('.sec').forEach(x=>x.classList.toggle('on',x.id===ok));
- document.querySelectorAll('#tabs a').forEach(a=>a.setAttribute('aria-current',a.dataset.id===ok));
- const t=document.querySelector(`#tabs a[data-id="${ok}"]`);t&&t.scrollIntoView({block:'nearest',inline:'center'});
- if(location.hash)document.querySelector('.tabs').scrollIntoView({block:'start'})}
-addEventListener('hashchange',route);route();prog();
+ <div class="blk"><h3>Materi pokok</h3>${s.m.map((m,i)=>{const id=`${s.id}-${i}`;return `<details class="ch${done[id]?' done':''}" data-id="${id}"><summary><span class="no">${i+1}</span><span><h4>${m[0]}</h4><small>${m[1]}</small></span></summary><div class="body">${m[2]}<label class="mark"><input type="checkbox" data-k="${id}"${done[id]?' checked':''}> Saya sudah menguasai bab ini</label></div></details>`}).join('')}</div>
+ <div class="blk ex"><h3>Latihan cepat</h3>${s.x.map(x=>`<details><summary>${x[0]}</summary><div class="ans"><b>Jawaban:</b> ${x[1]}</div></details>`).join('')}</div>
+ <div class="blk"><h3>Strategi mengerjakan</h3><ul class="tips">${s.s.map(t=>`<li>${t}</li>`).join('')}</ul></div>
+ <div class="pager">${k?`<a href="#${S[k-1].id}">← ${S[k-1].t}</a>`:'<span></span>'}${k<S.length-1?`<a href="#${S[k+1].id}">${S[k+1].t} →</a>`:''}</div>
+</section>`).join('')+'<section class="sec" id="hasil"></section>';
+const orig=new Map();document.querySelectorAll('.ch .body').forEach(b=>orig.set(b,b.innerHTML));
+$('body').addEventListener('change',e=>{const c=e.target.closest('[data-k]');if(!c)return;done[c.dataset.k]=c.checked;c.closest('.ch').classList.toggle('done',c.checked);save();prog()});
+function prog(){const n=document.querySelectorAll('[data-k]').length,d=[...document.querySelectorAll('[data-k]')].filter(c=>c.checked).length;$('prog').textContent=`Dikuasai: ${d} dari ${n} bab`}
+let cur='twk';
+function route(){const id=(location.hash||'#twk').slice(1);cur=S.some(s=>s.id===id)?id:'twk';if($('q').value)$('q').value='',search();show()}
+function show(){document.querySelectorAll('.sec').forEach(x=>x.classList.toggle('on',x.id===cur));
+ document.querySelectorAll('#tabs a').forEach(a=>a.setAttribute('aria-current',a.dataset.id===cur));
+ const t=document.querySelector(`#tabs a[data-id="${cur}"]`);t&&t.scrollIntoView({block:'nearest',inline:'center'})}
+addEventListener('hashchange',()=>{route();document.querySelector('.tabs').scrollIntoView({block:'start'})});
+$('openAll').onclick=()=>{const chs=document.querySelectorAll(`#${cur} .ch`);const open=[...chs].some(c=>!c.open);chs.forEach(c=>c.open=open);$('openAll').textContent=open?'Tutup semua bab':'Buka semua bab'};
+const esc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+function hl(node,re){if(node.nodeType===3){const m=node.data.match(re);if(!m)return;const span=document.createElement('span');span.innerHTML=node.data.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])).replace(re,'<mark>$&</mark>');node.replaceWith(span);return}
+ if(node.nodeType===1&&!/^(MARK|SCRIPT|STYLE)$/.test(node.tagName))[...node.childNodes].forEach(n=>hl(n,re))}
+function search(){const q=$('q').value.trim();orig.forEach((h,b)=>{b.innerHTML=h});
+ document.querySelectorAll('[data-k]').forEach(c=>c.checked=!!done[c.dataset.k]);
+ const res=$('hasil');
+ if(q.length<2){res.innerHTML='';document.querySelectorAll('.ch').forEach(c=>c.hidden=false);show();return}
+ const re=new RegExp(esc(q),'gi');let hits=[];
+ S.forEach(s=>document.querySelectorAll(`#${s.id} .ch`).forEach(ch=>{const ok=re.test(ch.textContent);re.lastIndex=0;if(ok)hits.push([s,ch])}));
+ document.querySelectorAll('.sec').forEach(x=>x.classList.remove('on'));document.querySelectorAll('#tabs a').forEach(a=>a.setAttribute('aria-current',false));
+ res.classList.add('on');
+ res.innerHTML=`<div class="head"><h2>Hasil pencarian "${q.replace(/[&<>"']/g,'')}"</h2></div><p class="note">${hits.length} bab cocok. Klik judul bab untuk membuka.</p>`+(hits.length?'':'<p class="empty">Tidak ada bab yang cocok. Coba kata lain.</p>');
+ hits.forEach(([s,ch])=>{const c=ch.cloneNode(true);c.open=true;c.querySelector('h4').insertAdjacentHTML('afterbegin',`<span class="pill" style="margin-right:8px">${s.n}</span>`);c.querySelectorAll('.body').forEach(b=>hl(b,new RegExp(esc(q),'gi')));const i=c.querySelector('.mark');i&&i.remove();res.appendChild(c)});
+}
+let tm;$('q').addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(search,200)});
+route();prog();
 }
 </script>
 </body>
